@@ -26,8 +26,8 @@ function Policies() {
     <>
       <Navbar />
 
-      <section style={{ background: "var(--off-white)", padding: "100px 24px 0" }}>
-        <div className="section-wrap">
+      <section className="section--tint">
+        <div className="section-wrap section-wrap--doc">
           <div className="section-eyebrow reveal">Governance</div>
           <h2 className="section-title reveal">
             Our <em>Policies</em>

@@ -29,4 +29,26 @@
 
   --font-body:
     "Manrope", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+
+  /* ── Layout & spacing tokens ──
+     Every page section pulls its padding from these so vertical rhythm and
+     side gutters stay identical site-wide (and shrink together on phones).
+     Prefer these over hard-coded px in new sections. */
+  --nav-h: 68px;
+  --gutter: 24px; /* horizontal page padding */
+  --section-y: 100px; /* vertical padding of a full section */
+  --section-y-sm: 72px; /* a lighter band, e.g. a stat strip */
+  --block-gap: 72px; /* space between sub-blocks inside one section */
+  --header-gap: 56px; /* section heading → its content */
+}
+
+@media (max-width: 640px) {
+  :root {
+    --nav-h: 60px;
+    --gutter: 20px;
+    --section-y: 64px;
+    --section-y-sm: 48px;
+    --block-gap: 48px;
+    --header-gap: 36px;
+  }
 }

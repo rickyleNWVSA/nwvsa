@@ -14,7 +14,9 @@
   align-items: center;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 100px 60px;
+  /* No inner padding: the enclosing <section> already supplies the page's
+     vertical rhythm and gutters (padding here used to double both, giving
+     About/CPP ~2x the top space of every other page). */
   border-radius: 28px;
 }
 
@@ -71,13 +73,12 @@
 /* ── GOALS ── */
 .goals-section {
   background: var(--white);
-  padding: 100px 24px;
 }
 
 .goals-header {
   text-align: center;
   max-width: 700px;
-  margin: 0 auto 64px;
+  margin: 0 auto var(--header-gap);
 }
 
 .goals-grid {
@@ -137,7 +138,6 @@
 /* ── MISSION ── */
 .mission-section {
   background: var(--off-white);
-  padding: 100px 24px;
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -186,13 +186,12 @@
 
 /* ── EVENTS ── */
 .events-section {
-  padding: 100px 24px;
   background: var(--white);
 }
 
 .events-header {
   max-width: 1100px;
-  margin: 0 auto 48px;
+  margin: 0 auto var(--header-gap);
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
@@ -304,7 +303,19 @@
 
 /* ── RESPONSIVE ── */
 @media (max-width: 900px) {
-  .about { grid-template-columns: 1fr; padding: 60px 32px; gap: 40px; }
+  .about { grid-template-columns: 1fr; gap: 40px; }
   .goals-grid { grid-template-columns: 1fr; }
   .events-grid { grid-template-columns: 1fr; }
+  /* With the gutter only 20–24px, a badge hanging 20px past the photo would
+     sit flush against the screen edge — tuck it inside the photo instead. */
+  .about-year-badge { right: 16px; bottom: -16px; }
+}
+
+@media (max-width: 640px) {
+  .goal-card { padding: 36px 28px; }
+  .goal-icon { margin-bottom: 20px; }
+  .event-card-top { padding: 28px 24px 22px; }
+  .event-card-bottom { padding: 16px 24px; gap: 12px; }
+  .about-card { padding: 32px 28px; }
+  .mission-quote::before { left: -4px; top: -32px; font-size: 96px; }
 }

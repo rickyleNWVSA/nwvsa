@@ -193,7 +193,7 @@ function CPPLearnMore() {
       <Navbar />
 
       {/* INTRO */}
-      <section style={{ background: "var(--off-white)", padding: "100px 24px" }}>
+      <section className="section--tint">
         <div className="section-wrap">
           <Link to="/cpp" className="back-link reveal">
             ← Back to CPP
@@ -243,7 +243,7 @@ function CPPLearnMore() {
       </section>
 
       {/* PHASES IN DEPTH */}
-      <section className="goals-section" style={{ background: "var(--off-white)" }}>
+      <section className="goals-section section--tint">
         <div className="goals-header reveal">
           <div className="section-eyebrow">How It Works, In Depth</div>
           <h2 className="section-title" style={{ margin: "0 auto", textAlign: "center" }}>
@@ -265,7 +265,7 @@ function CPPLearnMore() {
       </section>
 
       {/* FELLOWSHIP IN DEPTH */}
-      <section style={{ background: "var(--white)", padding: "100px 24px" }}>
+      <section>
         <div className="section-wrap">
           <div
             className="goals-header reveal"
@@ -298,7 +298,7 @@ function CPPLearnMore() {
       </section>
 
       {/* CURRENT BENEFICIARY PROFILE */}
-      <section style={{ background: "var(--off-white)", padding: "100px 24px" }}>
+      <section className="section--tint">
         <div className="section-wrap">
           <div className="goals-header reveal" style={{ margin: "0 0 56px" }}>
             <div className="section-eyebrow">2025–2026 Beneficiary</div>
@@ -341,7 +341,7 @@ function CPPLearnMore() {
       </section>
 
       {/* IMPACT STATS */}
-      <section style={{ background: "var(--white)", padding: "80px 24px" }}>
+      <section className="section--compact">
         <div className="section-wrap">
           <div className="impact-header reveal">
             <h3 className="goal-title" style={{ margin: 0 }}>
@@ -360,7 +360,7 @@ function CPPLearnMore() {
       </section>
 
       {/* PROGRAMS & ACTIVITIES */}
-      <section className="goals-section" style={{ background: "var(--off-white)" }}>
+      <section className="goals-section section--tint">
         <div className="goals-header reveal">
           <div className="section-eyebrow">Programs & Activities</div>
           <h2 className="section-title" style={{ margin: "0 auto", textAlign: "center" }}>
@@ -382,7 +382,7 @@ function CPPLearnMore() {
       </section>
 
       {/* WHAT YOUR DONATION FUNDS */}
-      <section style={{ background: "var(--white)", padding: "100px 24px" }}>
+      <section>
         <div className="section-wrap">
           <div className="about-card reveal" style={{ maxWidth: "900px", margin: "0 auto" }}>
             <div className="about-card-accent"></div>
@@ -406,7 +406,7 @@ function CPPLearnMore() {
       </section>
 
       {/* GET INVOLVED */}
-      <section style={{ background: "var(--off-white)", padding: "100px 24px" }}>
+      <section className="section--tint">
         <div className="section-wrap" style={{ maxWidth: "800px" }}>
           <div className="goals-header reveal" style={{ margin: "0 0 40px", maxWidth: "none" }}>
             <div className="section-eyebrow">Get Involved</div>
@@ -445,7 +445,7 @@ function CPPLearnMore() {
       </section>
 
       {/* PAST BENEFICIARIES, IN DEPTH */}
-      <section style={{ background: "var(--off-white)", padding: "100px 24px" }}>
+      <section className="section--tint">
         <div className="section-wrap">
           <div className="goals-header reveal" style={{ margin: "0 0 56px" }}>
             <div className="section-eyebrow">Past Beneficiaries</div>
@@ -479,7 +479,7 @@ function CPPLearnMore() {
       </section>
 
       {/* CONTACT */}
-      <section style={{ background: "var(--white)", padding: "100px 24px" }}>
+      <section>
         <div className="section-wrap">
           <div className="contact-card reveal">
             <h3 className="goal-title">Questions About CPP?</h3>

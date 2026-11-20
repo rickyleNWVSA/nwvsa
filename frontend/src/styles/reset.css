@@ -11,6 +11,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* The nav is sticky, so in-page anchors (/about#goals) would otherwise land
+     underneath it. */
+  scroll-padding-top: var(--nav-h);
 }
 
 body {

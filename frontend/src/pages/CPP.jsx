@@ -78,10 +78,7 @@ function CPP() {
       <Navbar />
 
       {/* INTRO */}
-      <section
-        id="cpp"
-        style={{ background: "var(--off-white)", padding: "100px 24px" }}
-      >
+      <section id="cpp" className="section--tint">
         <div className="section-wrap">
           <div className="about reveal">
             <div>

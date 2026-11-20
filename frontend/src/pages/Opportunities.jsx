@@ -178,10 +178,7 @@ function Opportunities() {
       <Navbar />
 
       {/* INTRO */}
-      <section
-        id="opportunities"
-        style={{ background: "var(--off-white)", padding: "100px 24px" }}
-      >
+      <section id="opportunities" className="section--tint">
         <div
           className="section-wrap"
           style={{ maxWidth: "760px", textAlign: "center", margin: "0 auto" }}

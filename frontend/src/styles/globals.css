@@ -12,26 +12,56 @@
 @import "./animations.css";
 @import "./sections.css";
 
-/* ── Section shell (shared by About, CPP, Events, Opportunities, Donations) ── */
+/* ── Section shell (shared by About, CPP, Events, Opportunities, Donations) ──
+   Padding comes from the spacing tokens in variables.css, which already
+   shrink on phones — so don't set section padding inline in a page; add a
+   modifier class here instead. */
 section {
-  padding: 100px 24px;
+  padding: var(--section-y) var(--gutter);
 }
 
-/* 100px of top+bottom padding on every section stacks into huge dead space
-   between sections on a phone, where there's already less content per
-   screen. Several pages set this padding inline (style={{padding: "100px
-   24px"}}) rather than relying on this rule, so !important is needed to
-   actually win against those — same pattern already used for FlipBook's
-   --book-w override. */
-@media (max-width: 640px) {
-  section {
-    padding: 64px 20px !important;
-  }
+/* Alternate-band background (the light gray intro / zebra sections). Defined
+   after sections.css is imported so it wins over e.g. .goals-section's own
+   white background. */
+.section--tint {
+  background: var(--off-white);
+}
+
+/* A lighter band with less vertical padding (e.g. a stats strip). */
+.section--compact {
+  padding-top: var(--section-y-sm);
+  padding-bottom: var(--section-y-sm);
 }
 
 .section-wrap {
   max-width: 1200px;
   margin: 0 auto;
+}
+
+/* Matches the reading column of .doc-body (760px minus its side padding) so
+   a Constitution/Policies intro lines up with the document under it. */
+.section-wrap--doc {
+  max-width: calc(760px - 2 * var(--gutter));
+}
+
+/* Smaller heading for a sub-block inside a section (e.g. "Past Events"). */
+.section-title--sm {
+  font-size: clamp(26px, 3.2vw, 36px);
+}
+
+/* A centered sub-block within a section, spaced from the block above it. */
+.section-block {
+  max-width: 1100px;
+  margin: var(--block-gap) auto 0;
+}
+.section-block > .section-eyebrow,
+.section-block > .section-title {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+.section-block > .section-title {
+  margin-bottom: 32px;
 }
 
 .section-eyebrow {
@@ -87,7 +117,8 @@ section {
 .btn-outline {
   background: var(--white);
   color: var(--accent);
-  border: 1.5px solid var(--white);
+  /* Visible on light pages; the Home hero overrides this for the dark photo. */
+  border: 1.5px solid var(--accent);
   border-radius: 980px;
   padding: 14px 32px;
   font-size: 15px;

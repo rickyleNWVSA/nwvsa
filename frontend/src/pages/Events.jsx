@@ -79,7 +79,7 @@ function Events() {
             View All Events
           </span>
         </div>
-        <div className="events-grid reveal">
+        <div className="events-grid events-grid--2x2 reveal">
           {/* Upcoming flagship camp */}
           <div className="event-card">
             <img
@@ -140,21 +140,9 @@ function Events() {
         </div>
 
         {/* Past events */}
-        <div
-          className="reveal"
-          style={{ maxWidth: "1100px", margin: "72px auto 0" }}
-        >
-          <div className="section-eyebrow" style={{ textAlign: "center" }}>
-            Where We've Been
-          </div>
-          <h3
-            className="section-title"
-            style={{
-              fontSize: "clamp(24px, 3vw, 34px)",
-              textAlign: "center",
-              margin: "0 auto 32px",
-            }}
-          >
+        <div className="section-block reveal">
+          <div className="section-eyebrow">Where We've Been</div>
+          <h3 className="section-title section-title--sm">
             Past <em>Events</em>
           </h3>
           <div className="events-grid events-grid--2x2">
@@ -182,24 +170,9 @@ function Events() {
         </div>
 
         {/* Camp gallery */}
-        <div
-          className="reveal"
-          style={{ maxWidth: "1100px", margin: "72px auto 0" }}
-        >
-          <div
-            className="section-eyebrow"
-            style={{ textAlign: "center" }}
-          >
-            Life at Camp
-          </div>
-          <h3
-            className="section-title"
-            style={{
-              fontSize: "clamp(24px, 3vw, 34px)",
-              textAlign: "center",
-              margin: "0 auto 32px",
-            }}
-          >
+        <div className="section-block reveal">
+          <div className="section-eyebrow">Life at Camp</div>
+          <h3 className="section-title section-title--sm">
             Moments from the <em>mountain</em>
           </h3>
           <div className="photo-gallery">
