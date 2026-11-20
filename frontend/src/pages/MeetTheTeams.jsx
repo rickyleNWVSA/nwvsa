@@ -476,7 +476,7 @@ export default function MeetTheTeams() {
           <p className="teams-hint">
             {isPhone
               ? "Pick a board below to meet its members."
-              : "Use the arrows to rotate the shelf, then click the center album to open it."}
+              : "Use the arrows or click a side album to rotate the shelf, then click the center album to open it."}
           </p>
         </header>
 

@@ -67,6 +67,11 @@
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
+  /* In this 3D context the stage's own (transparent) box sits in front of the
+     side albums, which are pushed back with translateZ, so it would swallow
+     clicks meant for them. Let clicks pass through the stage itself; the slots
+     opt back in below. */
+  pointer-events: none;
 }
 
 /* Each album sits centered; slotStyle() offsets it in 3D. */
@@ -76,6 +81,7 @@
   left: 50%;
   width: var(--book-w);
   margin-left: calc(var(--book-w) / -2);
+  pointer-events: auto;
   transition: transform 0.55s cubic-bezier(0.22, 0.7, 0.24, 1),
     opacity 0.5s ease, filter 0.5s ease;
 }
