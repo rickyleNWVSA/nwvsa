@@ -107,28 +107,16 @@ const boards = [
     color: "#38761d", // site green
     members: [
       {
-        name: "Baylee Do",
-        role: "Community Outreach Coordinator",
-        pronouns: "She/Her/Hers",
-        photo: "/images/Headshots/Cabinet/Baylee%20Do%20Headshot.jpeg",
-      },
-      {
-        name: "Brittyney Phung",
-        role: "Council of Regional Representatives",
-        pronouns: "She/Her/Hers",
-        photo: "/images/Headshots/Cabinet/Brittyney%20Phung%20Headshot.jpg",
-      },
-      {
         name: "Caden Chiong",
         role: "Council of Regional Representatives",
         pronouns: "He/Him/His",
         photo: "/images/Headshots/Cabinet/Caden%20Chiong%20Headshot.jpeg",
       },
       {
-        name: "Kai Hua",
-        role: "Media Coordinator",
-        pronouns: "He/They/His/Theirs",
-        photo: "/images/Headshots/Cabinet/Kai%20Hua%20Headshot.jpg",
+        name: "Steven Luong",
+        role: "Alumni Relations Coordinator",
+        pronouns: "He/They",
+        photo: "/images/Headshots/Cabinet/Steven_Headshot.jpg",
       },
       {
         name: "Ricky Le",
@@ -137,10 +125,10 @@ const boards = [
         photo: "/images/Headshots/Cabinet/Ricky%20Le%20Headshot.jpg",
       },
       {
-        name: "Leon Ong",
+        name: "Matthew Bacarro",
         role: "IT & Website Development",
         pronouns: "He/Him/His",
-        photo: "/images/Headshots/Cabinet/Leon%20Ong%20Headshot.JPG",
+        photo: "/images/Headshots/Cabinet/Matthew_Bacarro_Headshot.jpg",
       },
     ],
   },
