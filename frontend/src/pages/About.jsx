@@ -215,7 +215,7 @@ function About() {
         >
           <img
             className="photo-frame"
-            src="/images/NWVSA_Homepage_Funny.webp"
+            src="/images/NWVSA_Homepage2025_Photo.jpg"
             alt="The full NWVSA community posing together"
             loading="lazy"
           />
