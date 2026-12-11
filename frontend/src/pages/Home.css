@@ -3,13 +3,15 @@
 
 /* ── HERO ── */
 .hero {
-  min-height: 100vh;
+  /* Fill exactly one screen below the sticky nav. */
+  min-height: calc(100vh - var(--nav-h));
+  min-height: calc(100svh - var(--nav-h));
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 100px 24px 60px;
+  padding: var(--section-y) var(--gutter);
   /* Photo-forward hero: the image shows at full strength, with a dark scrim
      (::before) below the content so the white text stays legible. */
   background: #2a2a2e url("/images/NWVSA_Homepage2025_Photo.jpg") center / cover
@@ -172,7 +174,7 @@
 /* ── STAT BAR ── */
 .stat-bar {
   background: rgba(255, 255, 255, 0.92);
-  padding: 40px 24px;
+  padding: 40px var(--gutter);
   display: flex;
   justify-content: center;
   gap: 0;
@@ -235,6 +237,28 @@
 @media (max-width: 600px) {
   .hero-actions {
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
+    width: 100%;
+    max-width: 320px;
+  }
+  .hero-actions a {
+    text-align: center;
+  }
+
+  /* Three across instead of wrapping 1 + 2 (which left a stray divider). */
+  .stat-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 28px 12px;
+  }
+  .stat-item {
+    padding: 8px 6px;
+  }
+  .stat-num {
+    font-size: 38px;
+  }
+  .stat-label {
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
   }
 }

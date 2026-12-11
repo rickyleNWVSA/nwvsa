@@ -21,13 +21,12 @@
 
 .schools-section {
   background: var(--off-white);
-  padding: 100px 24px;
 }
 
 .schools-header {
   text-align: center;
   max-width: 600px;
-  margin: 0 auto 60px;
+  margin: 0 auto var(--header-gap);
 }
 
 .schools-grid {

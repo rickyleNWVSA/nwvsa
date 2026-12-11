@@ -6,7 +6,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 40px 24px 100px;
+  /* Same top/bottom rhythm and gutters as every other page's first section. */
+  padding: var(--section-y) var(--gutter);
   color: var(--dark, #1d1d1f);
   background: var(--white, #ffffff);
 }
@@ -21,27 +22,34 @@
 
 .teams-head {
   text-align: center;
-  margin: 8px 0 24px;
+  max-width: 700px;
+  margin: 0 auto 24px;
 }
 
+/* Eyebrow + title mirror .section-eyebrow / .section-title (globals.css) so
+   this page's header reads the same as every other page's. */
 .teams-eyebrow {
   font-size: 12px;
-  letter-spacing: 0.18em;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent, #38761d);
+  margin-bottom: 16px;
 }
 
 .teams-title {
   font-family: var(--font-display, Georgia, serif);
-  font-size: 46px;
-  font-weight: 600;
-  margin-top: 6px;
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 300;
+  line-height: 1.1;
   color: var(--dark, #1d1d1f);
 }
 
 .teams-hint {
-  margin-top: 8px;
-  font-size: 14px;
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 300;
   color: var(--mid-gray, #6e6e73);
 }
 
@@ -67,6 +75,11 @@
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
+  /* In this 3D context the stage's own (transparent) box sits in front of the
+     side albums, which are pushed back with translateZ, so it would swallow
+     clicks meant for them. Let clicks pass through the stage itself; the slots
+     opt back in below. */
+  pointer-events: none;
 }
 
 /* Each album sits centered; slotStyle() offsets it in 3D. */
@@ -76,6 +89,7 @@
   left: 50%;
   width: var(--book-w);
   margin-left: calc(var(--book-w) / -2);
+  pointer-events: auto;
   transition: transform 0.55s cubic-bezier(0.22, 0.7, 0.24, 1),
     opacity 0.5s ease, filter 0.5s ease;
 }
@@ -335,13 +349,16 @@
 .icc {
   width: 100%;
   max-width: 1200px;
-  margin-top: 88px;
+  margin-top: var(--section-y);
+  /* It's a <section>, so it would otherwise pick up the global section
+     padding on top of .teams-page's own gutters. */
+  padding: 0;
 }
 
 .icc-head {
   text-align: center;
   max-width: 640px;
-  margin: 0 auto 40px;
+  margin: 0 auto var(--header-gap);
 }
 
 .icc-title {
@@ -361,7 +378,8 @@
 
 .icc-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  /* min() keeps a single column from overflowing a phone narrower than 300px. */
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 24px;
 }
 

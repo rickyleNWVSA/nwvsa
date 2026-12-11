@@ -14,6 +14,9 @@
      all scale together. Bump these to grow the whole book. */
   --book-w: 380px;
   --book-h: 580px;
+  /* One speed for opening and closing: the cover's swing and the book's
+     slide to re-center both use it, in both directions. */
+  --cover-duration: 0.9s;
 
   position: relative;
   display: flex;
@@ -33,7 +36,7 @@
   width: var(--book-w);
   height: var(--book-h);
   position: relative;
-  transition-duration: 1s;
+  transition-duration: var(--cover-duration);
   perspective: 2000px;
 }
 
@@ -63,7 +66,8 @@
   position: absolute;
   cursor: pointer;
   transform-origin: center left;
-  transition: transform 0.5s;
+  /* Closing swing; the opening one is in the generated coverCss rule. */
+  transition: transform var(--cover-duration);
   transform-style: preserve-3d;
   z-index: 99;
 }
@@ -77,6 +81,9 @@
   justify-content: center;
   gap: 10px;
   backface-visibility: hidden;
+  /* backface-visibility lifts this face above the full-cover <label>, so let
+     clicks on the title/logo fall through to it and open the book. */
+  pointer-events: none;
 }
 
 .front-cover label {
@@ -185,7 +192,7 @@
   z-index: 1;
 }
 
-/* ── Page-nav (arrow + counter) ──
+/* ── Page-nav (previous arrow, counter, next arrow) ──
    A child of .flipbook, so it rides along with the book's own open/shift
    transform automatically. Hidden until the cover is open — see the
    generated coverCss rule in FlipBook.jsx. */
@@ -206,7 +213,7 @@
   border-radius: 980px;
   padding: 4px 10px;
 }
-.page-next-btn {
+.page-nav-btn {
   width: 38px;
   height: 38px;
   border-radius: 50%;
@@ -219,8 +226,21 @@
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
   transition: transform 0.15s;
 }
-.page-next-btn:hover {
+.page-nav-btn:hover {
   transform: scale(1.08);
+}
+
+/* Close button, top-right of the open page. Like .page-nav, it's hidden until
+   the cover is open (see the generated coverCss rule in FlipBook.jsx). */
+.page-close-btn {
+  display: none;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
+  z-index: 999;
 }
 
 /* NOTE: the "open the cover" and per-leaf flip rules are generated per-instance

@@ -10,7 +10,7 @@ import './FlipBook.css'
  *    z-index so it lands correctly on the left-hand stack.
  *  - The leaf checkboxes are controlled by `pageIndex` (how many leaves are
  *    currently flipped) instead of being independently uncontrolled, so the
- *    "next page" arrow button can advance through them deterministically —
+ *    previous / next page arrow buttons can move through them deterministically —
  *    clicking leaf i's own label still toggles just that leaf, matching the
  *    original behavior exactly (only the topmost leaf is ever reachable to
  *    click, so this never changes what was clickable before).
@@ -47,14 +47,42 @@ export default function FlipBook({
   const n = leaves.length
   const stageId = `${id}-stage`
 
+  // Whether the front cover is open. Controlled (like the leaves) so the close
+  // button can shut it.
+  const [open, setOpen] = useState(false)
   // How many leaves are currently flipped (0 = showing leaf 1's front).
   const [pageIndex, setPageIndex] = useState(0)
+  // Close the book: flip every page back and swing the cover shut together, so
+  // it reopens on the first page.
+  const closeBook = () => {
+    setPageIndex(0)
+    setOpen(false)
+  }
   const toggleLeaf = (idx) =>
     setPageIndex((p) => (p > idx ? idx : idx + 1))
-  // Cycles through pageIndex 0..n-1 only — pageIndex === n would flip the
-  // last leaf's back too, landing on the empty back-cover ("The End") with
-  // no member content, which isn't a useful stop when cycling via the arrow.
-  const nextPage = () => setPageIndex((p) => (p + 1) % n)
+
+  // With k leaves flipped, the open spread shows pages[2k - 1] on the left
+  // (the back of leaf k) and pages[2k] on the right (the front of leaf k + 1).
+  // So the last page, pages[m - 1], is visible once floor(m / 2) leaves are
+  // flipped. That gives floor(m / 2) + 1 spreads with content. When m is even,
+  // the last spread puts the final page on the left, opposite the back cover.
+  const m = pages.length
+  const stops = Math.floor(m / 2) + 1
+  // Advance one spread; after the last spread with content, wrap to the first.
+  const nextPage = () => setPageIndex((p) => (p + 1 >= stops ? 0 : p + 1))
+  // Go back one spread; from the first spread, wrap to the last one. The
+  // clamp covers a reader who clicked the last leaf over to the empty spread
+  // beside the back cover, which sits past the last stop.
+  const prevPage = () =>
+    setPageIndex((p) => (p <= 0 ? stops - 1 : Math.min(p, stops) - 1))
+
+  // 1-based page numbers visible in the current spread, for the counter.
+  const firstVisible = Math.min(pageIndex === 0 ? 1 : 2 * pageIndex, m)
+  const lastVisible = Math.min(2 * pageIndex + 1, m)
+  const pageLabel =
+    firstVisible === lastVisible
+      ? `${firstVisible}`
+      : `${firstVisible}–${lastVisible}`
 
   // Per-leaf stacking + flip rules, all scoped to this instance's stage id.
   //   restZ : higher for earlier leaves so leaf 1 sits on top of the right stack.
@@ -74,14 +102,21 @@ export default function FlipBook({
     .join('\n')
 
   // Open-the-cover rules (scoped): slide the book right so the open spread stays
-  // centered, and swing the front cover open. The page-nav button + counter
-  // only make sense once the cover is open, so they're hidden until then.
+  // centered, and swing the front cover open. The page-nav buttons, counter and
+  // close button only make sense once the cover is open, so they're hidden
+  // until then.
   const coverCss =
     `#${stageId} input#${id}-cover-toggle:checked ~ .flipbook` +
     `{transform:translateX(calc(var(--book-w) / 2));}\n` +
     `#${stageId} input#${id}-cover-toggle:checked ~ .flipbook .front-cover` +
-    `{transform:rotateY(-180deg);transition:transform 1.5s,z-index .5s .5s;z-index:1;}\n` +
-    `#${stageId} input#${id}-cover-toggle:checked ~ .flipbook .page-nav{display:flex;}`
+    // Same duration as the closing swing in FlipBook.css. The z-index drop
+    // waits until the cover is halfway (edge-on), so it stays in front of the
+    // pages until then.
+    `{transform:rotateY(-180deg);` +
+    `transition:transform var(--cover-duration),z-index 0s calc(var(--cover-duration) / 2);` +
+    `z-index:1;}\n` +
+    `#${stageId} input#${id}-cover-toggle:checked ~ .flipbook .page-nav{display:flex;}\n` +
+    `#${stageId} input#${id}-cover-toggle:checked ~ .flipbook .page-close-btn{display:block;}`
 
   return (
     <div
@@ -98,7 +133,13 @@ export default function FlipBook({
       <style>{`${leafCss}\n${coverCss}`}</style>
 
       {/* Hidden toggles — must be siblings of .flipbook for the CSS ~ selector. */}
-      <input type="checkbox" className="flip-toggle" id={`${id}-cover-toggle`} />
+      <input
+        type="checkbox"
+        className="flip-toggle"
+        id={`${id}-cover-toggle`}
+        checked={open}
+        onChange={(e) => setOpen(e.target.checked)}
+      />
       {leaves.map((_, idx) => (
         <input
           key={idx}
@@ -147,16 +188,35 @@ export default function FlipBook({
           <div className="cover-hint">The End</div>
         </div>
 
-        {/* Hidden until the cover is open (see coverCss above). Wraps back to
-            the first page after the last. */}
+        {/* Hidden until the cover is open (see coverCss above). */}
+        <button
+          type="button"
+          className="page-nav-btn page-close-btn"
+          aria-label="Close book"
+          onClick={closeBook}
+        >
+          ×
+        </button>
+
+        {/* Hidden until the cover is open (see coverCss above). Both arrows
+            wrap: next from the last spread goes to the first, and previous
+            from the first spread goes to the last. */}
         {n > 0 && (
           <div className="page-nav">
-            <span className="page-counter">
-              {Math.min(pageIndex + 1, n)} / {n}
+            <button
+              type="button"
+              className="page-nav-btn page-prev-btn"
+              aria-label="Previous page"
+              onClick={prevPage}
+            >
+              ‹
+            </button>
+            <span className="page-counter" aria-live="polite">
+              {pageLabel} / {m}
             </span>
             <button
               type="button"
-              className="page-next-btn"
+              className="page-nav-btn page-next-btn"
               aria-label="Next page"
               onClick={nextPage}
             >

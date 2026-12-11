@@ -43,10 +43,7 @@ function About() {
       <Navbar />
 
       {/* ABOUT */}
-      <section
-        id="about"
-        style={{ background: "var(--off-white)", padding: "100px 24px" }}
-      >
+      <section id="about" className="section--tint">
         <div className="section-wrap">
           <div className="about reveal" style={{ alignItems: "start" }}>
             <div>
@@ -158,7 +155,7 @@ function About() {
       </section>
 
       {/* VISION */}
-      <section style={{ background: "var(--white)", padding: "100px 24px" }}>
+      <section>
         <div className="about-split reveal">
           <div>
             <div className="section-eyebrow">Our Vision</div>
@@ -215,7 +212,7 @@ function About() {
         >
           <img
             className="photo-frame"
-            src="/images/NWVSA_Homepage_Funny.webp"
+            src="/images/NWVSA_Homepage2025_Photo.jpg"
             alt="The full NWVSA community posing together"
             loading="lazy"
           />

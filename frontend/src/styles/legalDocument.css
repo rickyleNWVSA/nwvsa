@@ -8,7 +8,7 @@
 .doc-body {
   max-width: 760px;
   margin: 0 auto;
-  padding: 80px 24px 120px;
+  padding: var(--section-y-sm) var(--gutter) var(--section-y);
 }
 
 .doc-figure {
@@ -147,8 +147,12 @@ ol.doc-list ol.doc-list ol.doc-list {
 }
 
 @media (max-width: 640px) {
-  .doc-body {
-    padding: 56px 20px 80px;
+  .doc-figure {
+    margin: 40px 0;
+  }
+  .doc-article {
+    margin-top: 56px;
+    padding-top: 32px;
   }
   .doc-figure img {
     height: 220px;
