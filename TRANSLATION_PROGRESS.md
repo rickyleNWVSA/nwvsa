@@ -12,7 +12,7 @@ The English/Vietnamese toggle is built and working on all 10 pages. The
 Vietnamese text is an AI draft and **has not been reviewed by a fluent speaker**.
 
 - Branch: `feature/vietnamese-translation`, from `develop`
-- Not merged into `develop` and not pushed
+- Pushed to GitHub as a backup; not merged into `develop` yet
 
 ## Next steps
 
