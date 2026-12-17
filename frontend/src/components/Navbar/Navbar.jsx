@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { messages } from "../../i18n/index.js";
+import LanguageToggle from "../LanguageToggle/LanguageToggle.jsx";
 import "./Navbar.css";
 
 /*
@@ -14,22 +16,25 @@ import "./Navbar.css";
  *     purpose so the browser navigates to the page and natively scrolls to the
  *     hash target.
  *
- * Below 1100px, .nav-links has no room to fit inline (eight links + logo +
- * CTA need ~1090px+ before wrapping), so a burger button reveals the same
- * links in a full-width dropdown instead. Every page mounts its own
+ * Below 1200px, .nav-links has no room to fit inline (eight links + logo +
+ * language toggle + CTA need ~1180px in English, the longer of the two
+ * languages), so a burger button reveals the same links in a full-width
+ * dropdown instead. The language toggle stays in the bar at every width. Every page mounts its own
  * <Navbar/>, so `open` naturally resets to closed on each navigation — no
  * extra effect needed for that.
  */
 
+const t = messages.common.nav;
+
 const NAV_LINKS = [
-  { to: "/about", label: "About" },
-  { to: "/constitution", label: "Constitution" },
-  { to: "/policies", label: "Policies" },
-  { to: "/events", label: "Events" },
-  { to: "/cpp", label: "CPP" },
-  { to: "/opportunities", label: "Opportunities" },
-  { to: "/teams", label: "Meet the Team" },
-  { to: "/donations", label: "Donations" },
+  { to: "/about", label: t.about },
+  { to: "/constitution", label: t.constitution },
+  { to: "/policies", label: t.policies },
+  { to: "/events", label: t.events },
+  { to: "/cpp", label: t.cpp },
+  { to: "/opportunities", label: t.opportunities },
+  { to: "/teams", label: t.teams },
+  { to: "/donations", label: t.donations },
 ];
 
 function Navbar() {
@@ -40,7 +45,7 @@ function Navbar() {
       <Link to="/" className="nav-logo">
         <img
           src="/images/nwvsa-logo-160x157-with-white-outline-150x150.webp"
-          alt="NWVSA Logo"
+          alt={t.logoAlt}
           className="nav-logo-img"
         />
       </Link>
@@ -53,21 +58,25 @@ function Navbar() {
         ))}
       </ul>
 
-      <a href="mailto:eboard@nwvsa.org" className="nav-cta">
-        Contact Us
-      </a>
+      <div className="nav-actions">
+        <LanguageToggle />
 
-      <button
-        type="button"
-        className="nav-burger"
-        aria-expanded={open}
-        aria-label="Menu"
-        onClick={() => setOpen((o) => !o)}
-      >
-        <span />
-        <span />
-        <span />
-      </button>
+        <a href="mailto:eboard@nwvsa.org" className="nav-cta">
+          {t.contact}
+        </a>
+
+        <button
+          type="button"
+          className="nav-burger"
+          aria-expanded={open}
+          aria-label={t.menu}
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+      </div>
 
       {open && (
         <div className="nav-menu">
@@ -81,7 +90,7 @@ function Navbar() {
             className="nav-menu-cta"
             onClick={() => setOpen(false)}
           >
-            Contact Us
+            {t.contact}
           </a>
         </div>
       )}

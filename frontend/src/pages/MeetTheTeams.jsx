@@ -4,6 +4,7 @@ import "./MeetTheTeams.css";
 import Navbar from "../components/Navbar/Navbar.jsx";
 import Footer from "../components/Footer/Footer.jsx";
 import useMediaQuery from "../hooks/useMediaQuery.js";
+import { messages } from "../i18n/index.js";
 
 /*
  * MeetTheTeams — a coverflow carousel of album books.
@@ -20,6 +21,10 @@ import useMediaQuery from "../hooks/useMediaQuery.js";
  * headshots, so `photo` uses each member's school logo (or the NWVSA logo) as a
  * placeholder — swap in real headshots dropped in /public/images when available.
  */
+
+const t = messages.teams;
+// Roles below are written in English; this gives the one to show.
+const roleName = (role) => t.roles[role] ?? role;
 
 // Book size (px). The book opens to twice this width.
 const BOOK_W = 440;
@@ -64,7 +69,7 @@ const bod = (name, pronouns, school, file, position) => ({
 const boards = [
   {
     id: "executive",
-    label: "Executive Board",
+    label: t.boards.executive,
     color: "#1d1d1f", // black
     accentColor: "#38761d", // site green, for the page-flip button
     members: [
@@ -103,7 +108,7 @@ const boards = [
   },
   {
     id: "cabinet",
-    label: "Cabinet Board",
+    label: t.boards.cabinet,
     color: "#38761d", // site green
     members: [
       {
@@ -134,7 +139,7 @@ const boards = [
   },
   {
     id: "directors",
-    label: "Board of Directors",
+    label: t.boards.directors,
     color: "#6b4423", // oak brown
     accentColor: "#38761d", // site green, for the page-flip button
     members: [
@@ -322,7 +327,7 @@ function TeamCard({ name, role, photo, pronouns, detail, photoPosition }) {
           style={photoPosition ? { objectPosition: photoPosition } : undefined}
         />
       </div>
-      <div className="team-role">{role}</div>
+      <div className="team-role">{roleName(role)}</div>
       <h3 className="team-name">{name}</h3>
       {pronouns ? <div className="team-pronouns">{pronouns}</div> : null}
       {detail ? <p className="team-blurb">{detail}</p> : null}
@@ -360,7 +365,7 @@ function TeamsMobileBoards({ boards }) {
 
   return (
     <div className="tm-mobile">
-      <div className="tm-pills" role="group" aria-label="Board">
+      <div className="tm-pills" role="group" aria-label={t.boardPicker}>
         {boards.map((b) => (
           <button
             key={b.id}
@@ -391,7 +396,7 @@ function TeamsMobileBoards({ boards }) {
                 />
               </div>
               <div className="tm-meta">
-                <div className="tm-role">{m.role}</div>
+                <div className="tm-role">{roleName(m.role)}</div>
                 <div className="tm-name">{m.name}</div>
                 {m.pronouns ? (
                   <div className="tm-pronouns">{m.pronouns}</div>
@@ -471,12 +476,12 @@ export default function MeetTheTeams() {
       <Navbar />
       <main className="teams-page">
         <header className="teams-head">
-          <div className="teams-eyebrow">Get to know us</div>
-          <h1 className="teams-title">Meet the Teams</h1>
+          <div className="teams-eyebrow">{t.eyebrow}</div>
+          <h1 className="teams-title">{t.title}</h1>
           <p className="teams-hint">
             {isPhone
-              ? "Pick a board below to meet its members."
-              : "Use the arrows or click a side album to rotate the shelf, then click the center album to open it."}
+              ? t.hintPhone
+              : t.hint}
           </p>
         </header>
 
@@ -491,7 +496,7 @@ export default function MeetTheTeams() {
               <button
                 type="button"
                 className="tc-arrow"
-                aria-label="Previous board"
+                aria-label={t.previousBoard}
                 onClick={() => rotate(-1)}
               >
                 ‹
@@ -534,7 +539,7 @@ export default function MeetTheTeams() {
               <button
                 type="button"
                 className="tc-arrow"
-                aria-label="Next board"
+                aria-label={t.nextBoard}
                 onClick={() => rotate(1)}
               >
                 ›
@@ -550,28 +555,23 @@ export default function MeetTheTeams() {
 
         {/* Intercollegiate Council — chapter-forward layout echoing the
             original site: each constituent VSA led by its logo. */}
-        <section className="icc" aria-label="Intercollegiate Council">
+        <section className="icc" aria-label={t.iccTitle}>
           <div className="icc-head">
-            <div className="teams-eyebrow">Across the region</div>
-            <h2 className="icc-title">Intercollegiate Council</h2>
-            <p className="icc-sub">
-              The ICC creates a diverse, visible representation of active
-              Vietnamese Student Association chapters across the Pacific
-              Northwest — a strong network of developing leaders and
-              contributors to NWVSA.
-            </p>
+            <div className="teams-eyebrow">{t.iccEyebrow}</div>
+            <h2 className="icc-title">{t.iccTitle}</h2>
+            <p className="icc-sub">{t.iccText}</p>
           </div>
           <div className="icc-grid">
             {ICC_SCHOOLS.map((s) => (
               <div className="icc-card" key={s.school}>
                 <div className="icc-logo">
-                  <img src={s.img} alt={`${s.school} logo`} loading="lazy" />
+                  <img src={s.img} alt={t.schoolLogoAlt(s.school)} loading="lazy" />
                 </div>
                 <h3 className="icc-school">{s.school}</h3>
                 <ul className="icc-reps">
                   {s.reps.map((r) => (
                     <li key={r.name}>
-                      <span className="icc-role">{r.role}</span>
+                      <span className="icc-role">{roleName(r.role)}</span>
                       <span className="icc-name">{r.name}</span>
                     </li>
                   ))}

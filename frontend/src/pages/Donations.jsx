@@ -1,6 +1,7 @@
 import Navbar from "../components/Navbar/Navbar.jsx";
 import Footer from "../components/Footer/Footer.jsx";
 import useScrollReveal from "../hooks/useScrollReveal.js";
+import { messages } from "../i18n/index.js";
 import "./Donations.css";
 
 // Sponsor logos live in /public/images/Sponsorships. Individual named sponsors
@@ -24,6 +25,8 @@ const SPONSORS = [
  * This is the donate section moved off the homepage. The id="donate" is kept so
  * existing deep-links (and the navbar dropdown) still land on it.
  */
+const t = messages.donations;
+
 function Donations() {
   useScrollReveal();
 
@@ -33,32 +36,28 @@ function Donations() {
 
       <section className="donate-section" id="donate">
         <h2 className="donate-title reveal">
-          Help us <em>empower</em> the next generation
+          {t.title}
         </h2>
-        <p className="donate-sub reveal">
-          Your donation sponsors students at leadership camps, funds our
-          flagship events, and helps build a future where Vietnamese identity
-          and leadership thrive.
-        </p>
+        <p className="donate-sub reveal">{t.intro}</p>
         <a
           href="https://buy.stripe.com/28EaEY2ECavlcQg6qq0Ny0v"
           target="_blank"
           rel="noreferrer"
           className="btn-gold reveal"
         >
-          Donate to NWVSA
+          {t.donate}
         </a>
       </section>
 
       {/* SPONSORS */}
       <section className="sponsors-section">
         <div className="sponsors-header reveal">
-          <div className="section-eyebrow">Our Sponsors</div>
+          <div className="section-eyebrow">{t.sponsorsEyebrow}</div>
           <h2
             className="section-title"
             style={{ margin: "0 auto", textAlign: "center" }}
           >
-            Thank you to all our <em>sponsors</em>
+            {t.sponsorsTitle}
           </h2>
         </div>
         <div className="sponsors-grid reveal">

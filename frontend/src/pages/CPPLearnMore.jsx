@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar/Navbar.jsx";
 import Footer from "../components/Footer/Footer.jsx";
 import useScrollReveal from "../hooks/useScrollReveal.js";
+import { messages } from "../i18n/index.js";
 import "./CPPLearnMore.css";
 
 /*
@@ -17,173 +18,23 @@ import "./CPPLearnMore.css";
  * as a continuation of the CPP page rather than a separate design.
  */
 
-const SUBCOMMITTEES = [
-  {
-    title: "Engagement Subcommittee",
-    items: [
-      "Facilitates and maintains relationships between UNAVSA and past CPP applicants and beneficiaries",
-      "Works closely with beneficiaries to showcase results through progress reports",
-      "Engages current and past CPP prospects to build partnerships",
-      "Creates direct opportunities for constituent engagement beyond fundraising",
-    ],
-  },
-  {
-    title: "Audit Subcommittee",
-    items: [
-      "Works closely with the previous year's beneficiary",
-      "Oversees ethical fund appropriation according to project proposals",
-      "Manages project timelines",
-      "Ensures the beneficiary adheres to its proposed timeline",
-    ],
-  },
-];
-
-const PHASE_DETAILS = [
-  {
-    title: "Selection",
-    items: [
-      "Acts as the liaison between UNAVSA and interested nonprofits",
-      "Top 2–3 applicants are voted on at UNAVSA's Annual Leadership Conference",
-    ],
-  },
-  {
-    title: "Campaign",
-    items: [
-      "Raises awareness of the beneficiary's mission, vision, and programs",
-      "Drives fundraising and campaign efforts across regions",
-    ],
-  },
-  {
-    title: "Audit",
-    items: [
-      "Works with the previous beneficiary through project completion",
-      "Oversees and tracks fund distribution",
-      "Provides financial progress reports",
-    ],
-  },
-  {
-    title: "Engagement",
-    items: [
-      "Maintains relationships between UNAVSA and past CPP applicants and beneficiaries",
-      "Showcases the impact of previous projects",
-      "Creates nonprofit engagement opportunities beyond fundraising",
-    ],
-  },
-];
-
-const FELLOWSHIP_GAINS = [
-  "Hands-on nonprofit and philanthropy experience",
-  "A better understanding of how the nonprofit sector works",
-  "Personal development in technical and leadership skills",
-  "A closer connection with beneficiaries and UNAVSA",
-  "A stipend provided at the end of the program",
-];
-
-const FELLOWSHIP_DETAILS = [
-  "Duration: a 3-month program, operated by the CPP-OPS team",
-  "Placement: matched with a past or current CPP beneficiary",
-  "Customization: roles shaped to the fellow and beneficiary's needs — e.g. Communications Fellow, Social Media Fellow",
-  "Eligibility: open to anyone within the UNAVSA space",
-  "How to apply: applications open periodically via a Paperform link shared through UNAVSA and regional VSA channels",
-];
-
-const VNAH_STATS = [
-  { num: "80,000+", label: "Persons with disabilities directly assisted" },
-  { num: "22,000", label: "Local service providers trained" },
-  { num: "140", label: "Schools built or equipped" },
-  { num: "29", label: "Rehabilitation units built or equipped" },
-  { num: "5", label: "Vocational schools built or equipped" },
-];
-
-const VNAH_MISSION = [
-  "Provide vocational and occupational rehabilitation services",
-  "Offer career orientation and training for children and youth with disabilities at the Center",
-  "Build and operate a café/canteen as a vocational rehabilitation model",
-  "Raise awareness among parents, businesses, employers, and the community about the capabilities of children with disabilities",
-  "Assist with vocational rehabilitation, training, and life skills",
-];
-
-const VNAH_PROGRAMS = [
-  {
-    title: "Rehabilitation & Direct Assistance",
-    items: [
-      "Builds and equips rehabilitation centers and health clinics",
-      "Provides healthcare, rehabilitation services, and assistive devices",
-      "Supports vocational training, employment, and livelihood development",
-      "Trains healthcare workers, rehabilitation practitioners, and vocational staff",
-    ],
-  },
-  {
-    title: "School & Youth Improvements",
-    items: [
-      "Improves access to and quality of education in remote areas",
-      "Supports curriculum development in higher education and teacher training",
-      "Provides volunteer healthcare services in rural and remote areas",
-      "Delivers clean water to rural and ethnic communities",
-    ],
-  },
-  {
-    title: "National Advocacy",
-    items: [
-      "Provides technical assistance for disability policy development",
-      "Promotes integration of persons with disabilities into community life",
-      "Supports disability information systems",
-      "Trains disability advocates and disabled persons' organizations",
-    ],
-  },
-];
-
-const DONATION_ENROLLMENT_GOALS = [
-  "20–30 children with disabilities enrolled for occupational rehabilitation and vocational training",
-  "10–15 staff members trained in vocational rehabilitation and livelihood support",
-  "20–30 parents and teachers trained in career orientation",
-  "10 businesses and employers engaged with the model",
-];
-
-const GET_INVOLVED = [
-  "Connect with your regional NWVSA leadership",
-  "Participate in regional or inter-VSA fundraising events, cultural showcases, workshops, and campaigns",
-  "Host VSA-led fundraisers — bake sales, talent auctions, bingo boards, miracle minutes",
-  "Encourage attendance, advocacy, and social media awareness for the beneficiary",
-];
-
-const DONATE_METHODS = [
-  {
-    title: "Through UNAVSA",
-    items: [
-      "Schools and regions can donate via PayPal Giving Fund, Facebook, or physical checks",
-      "Checks are made out to the Union of North American Vietnamese Student Associations, designated for CPP",
-      "Early donations are accepted upon request — coordinate with the CPP Directors",
-    ],
-  },
-  {
-    title: "Through Your Region",
-    items: [
-      "Each region manages donations based on its own structure and programming",
-      "Contact regional leadership for deadlines and preferred methods",
-      "Regional donations still count toward CPP awards, so your school gets recognized",
-    ],
-  },
-];
-
+// Names and descriptions are in i18n/<language>/cppLearnMore.jsx under past.<id>.
 const PAST_BENEFICIARIES = [
   {
+    id: "vhc",
     year: "2024–2025",
-    name: "Vietnam Health Clinic",
-    tag: "501(c)(3) nonprofit",
-    desc: '"The enjoyment of the highest attainable health care is one of the fundamental rights of every human being" — the WHO principle behind VHC\'s belief that everyone deserves equal access to essential healthcare, regardless of background. VHC delivers medical, dental, optometric, pharmaceutical, and public health services in rural Central Vietnam through a mobile health clinic. Your CPP support helped expand that clinic and its programs with medical equipment, telemedicine, and student-volunteer leadership opportunities.',
     link: "https://vnhealthclinic.org",
     linkLabel: "vnhealthclinic.org",
   },
   {
+    id: "rps",
     year: "2023–2024",
-    name: "Rock-Paper-Scissors Children's Fund",
-    tag: "Founded November 2012",
-    desc: 'Founded by Sara Stevens Nerone and her daughters, Sophie and Phoebe, after the family taught art and violin lessons at a local Vietnamese orphanage. They returned to the U.S. and built an organization around that experience — providing arts education and resources to underprivileged children in Vietnam.',
     link: "https://rockpaperscissorschildrensfund.org",
     linkLabel: "rockpaperscissorschildrensfund.org",
   },
 ];
+
+const t = messages.cppLearnMore;
 
 function CPPLearnMore() {
   useScrollReveal();
@@ -195,27 +46,16 @@ function CPPLearnMore() {
       {/* INTRO */}
       <section className="section--tint">
         <div className="section-wrap">
-          <Link to="/cpp" className="back-link reveal">
-            ← Back to CPP
-          </Link>
-          <div className="section-eyebrow reveal">Collective Philanthropy Project</div>
+          <Link to="/cpp" className="back-link reveal">{t.back}</Link>
+          <div className="section-eyebrow reveal">{t.eyebrow}</div>
           <h2 className="section-title reveal">
-            The full <em>picture</em>
+            {t.title}
           </h2>
-          <p className="section-body reveal">
-            CPP creates momentum for collective philanthropy across the UNAVSA
-            network. Here's a closer look at how the initiative is structured,
-            what the current beneficiary is doing with the funds raised, and
-            how you can take part.
-          </p>
+          <p className="section-body reveal">{t.intro}</p>
           <div className="about-card reveal" style={{ marginTop: "32px", maxWidth: "700px" }}>
             <div className="about-card-accent"></div>
-            <p className="about-card-text">
-              "The Collective Philanthropy Project (CPP) is an initiative for
-              Vietnamese students and community organizations to collaborate
-              and partner with in working towards one charitable cause."
-            </p>
-            <div className="about-card-footer">CPP Program Description</div>
+            <p className="about-card-text">{t.quote}</p>
+            <div className="about-card-footer">{t.quoteSource}</div>
           </div>
         </div>
       </section>
@@ -223,13 +63,13 @@ function CPPLearnMore() {
       {/* SUBCOMMITTEES */}
       <section className="goals-section">
         <div className="goals-header reveal">
-          <div className="section-eyebrow">Behind the Scenes</div>
+          <div className="section-eyebrow">{t.subcommitteesEyebrow}</div>
           <h2 className="section-title" style={{ margin: "0 auto", textAlign: "center" }}>
-            Two subcommittees, <em>one mission</em>
+            {t.subcommitteesTitle}
           </h2>
         </div>
         <div className="goals-grid goals-grid--2x2 reveal">
-          {SUBCOMMITTEES.map((s) => (
+          {t.subcommittees.map((s) => (
             <div className="goal-card" key={s.title}>
               <h3 className="goal-title">{s.title}</h3>
               <ul className="detail-list">
@@ -245,13 +85,13 @@ function CPPLearnMore() {
       {/* PHASES IN DEPTH */}
       <section className="goals-section section--tint">
         <div className="goals-header reveal">
-          <div className="section-eyebrow">How It Works, In Depth</div>
+          <div className="section-eyebrow">{t.phasesEyebrow}</div>
           <h2 className="section-title" style={{ margin: "0 auto", textAlign: "center" }}>
-            Inside the <em>four phases</em>
+            {t.phasesTitle}
           </h2>
         </div>
         <div className="goals-grid goals-grid--2x2 reveal">
-          {PHASE_DETAILS.map((p) => (
+          {t.phases.map((p) => (
             <div className="goal-card" key={p.title}>
               <h3 className="goal-title">{p.title}</h3>
               <ul className="detail-list">
@@ -271,24 +111,24 @@ function CPPLearnMore() {
             className="goals-header reveal"
             style={{ margin: "0 auto 56px", maxWidth: "900px" }}
           >
-            <div className="section-eyebrow">CPP Fellowship</div>
+            <div className="section-eyebrow">{t.fellowshipEyebrow}</div>
             <h2 className="section-title fellowship-title">
-              A 3-month path into <em>nonprofit work</em>
+              {t.fellowshipTitle}
             </h2>
           </div>
           <div className="profile-split reveal">
             <div>
-              <h3 className="goal-title">Program Details</h3>
+              <h3 className="goal-title">{t.fellowshipDetailsTitle}</h3>
               <ul className="detail-list">
-                {FELLOWSHIP_DETAILS.map((item) => (
+                {t.fellowshipDetails.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
             </div>
             <div>
-              <h3 className="goal-title">What You'll Gain</h3>
+              <h3 className="goal-title">{t.fellowshipGainsTitle}</h3>
               <ul className="detail-list">
-                {FELLOWSHIP_GAINS.map((item) => (
+                {t.fellowshipGains.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
@@ -301,38 +141,27 @@ function CPPLearnMore() {
       <section className="section--tint">
         <div className="section-wrap">
           <div className="goals-header reveal" style={{ margin: "0 0 56px" }}>
-            <div className="section-eyebrow">2025–2026 Beneficiary</div>
+            <div className="section-eyebrow">{t.beneficiaryEyebrow}</div>
             <h2 className="section-title">
-              Vietnam Assistance for the <em>Handicapped</em>
+              {t.beneficiaryTitle}
             </h2>
           </div>
           <div className="profile-split reveal">
             <div>
-              <h3 className="goal-title">History</h3>
-              <p className="goal-desc">
-                Operating since 1991, VNAH works with international and local
-                partners to improve the quality of life and societal
-                integration of Vietnamese people with disabilities and
-                disadvantaged children — providing technical assistance for
-                national disability policy, sub-national disability programs,
-                and capacity building for local service providers.
-              </p>
+              <h3 className="goal-title">{t.historyTitle}</h3>
+              <p className="goal-desc">{t.historyText}</p>
             </div>
             <div className="about-card">
               <div className="about-card-accent"></div>
-              <p className="about-card-text">
-                "To promote policies and programs that empower people with
-                disabilities, facilitating their full participation in social
-                and economic activities within their communities."
-              </p>
-              <div className="about-card-footer">VNAH Vision</div>
+              <p className="about-card-text">{t.visionQuote}</p>
+              <div className="about-card-footer">{t.visionQuoteSource}</div>
             </div>
           </div>
 
           <div style={{ marginTop: "56px" }}>
-            <h3 className="goal-title">Mission</h3>
+            <h3 className="goal-title">{t.missionTitle}</h3>
             <ul className="detail-list detail-list--columns">
-              {VNAH_MISSION.map((item) => (
+              {t.mission.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
@@ -344,12 +173,10 @@ function CPPLearnMore() {
       <section className="section--compact">
         <div className="section-wrap">
           <div className="impact-header reveal">
-            <h3 className="goal-title" style={{ margin: 0 }}>
-              Results as of December 2023
-            </h3>
+            <h3 className="goal-title" style={{ margin: 0 }}>{t.statsTitle}</h3>
           </div>
           <div className="impact-stats reveal">
-            {VNAH_STATS.map((s) => (
+            {t.stats.map((s) => (
               <div className="impact-stat" key={s.label}>
                 <div className="stat-num impact-num">{s.num}</div>
                 <div className="stat-label impact-label">{s.label}</div>
@@ -362,13 +189,13 @@ function CPPLearnMore() {
       {/* PROGRAMS & ACTIVITIES */}
       <section className="goals-section section--tint">
         <div className="goals-header reveal">
-          <div className="section-eyebrow">Programs & Activities</div>
+          <div className="section-eyebrow">{t.programsEyebrow}</div>
           <h2 className="section-title" style={{ margin: "0 auto", textAlign: "center" }}>
-            Where VNAH <em>focuses</em>
+            {t.programsTitle}
           </h2>
         </div>
         <div className="goals-grid reveal">
-          {VNAH_PROGRAMS.map((p) => (
+          {t.programs.map((p) => (
             <div className="goal-card" key={p.title}>
               <h3 className="goal-title">{p.title}</h3>
               <ul className="detail-list">
@@ -386,18 +213,10 @@ function CPPLearnMore() {
         <div className="section-wrap">
           <div className="about-card reveal" style={{ maxWidth: "900px", margin: "0 auto" }}>
             <div className="about-card-accent"></div>
-            <h3 className="goal-title">What Your Donation Funds</h3>
-            <p className="goal-desc">
-              This cycle's project builds an integrated café/canteen model on
-              the Center's premises — a busy street in District 3, Ho Chi Minh
-              City — over 18 months, serving youth ages 13+ enrolled in the
-              Nursing Rehabilitation Center. The Center provides the space at
-              no rental cost, and results will be used to expand and replicate
-              the model for more youth with disabilities. Enrollment goals for
-              this cycle:
-            </p>
+            <h3 className="goal-title">{t.fundsTitle}</h3>
+            <p className="goal-desc">{t.fundsText}</p>
             <ul className="detail-list" style={{ marginTop: "20px" }}>
-              {DONATION_ENROLLMENT_GOALS.map((item) => (
+              {t.fundsGoals.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
@@ -409,13 +228,13 @@ function CPPLearnMore() {
       <section className="section--tint">
         <div className="section-wrap" style={{ maxWidth: "800px" }}>
           <div className="goals-header reveal" style={{ margin: "0 0 40px", maxWidth: "none" }}>
-            <div className="section-eyebrow">Get Involved</div>
+            <div className="section-eyebrow">{t.involvedEyebrow}</div>
             <h2 className="section-title">
-              Ways to <em>take part</em>
+              {t.involvedTitle}
             </h2>
           </div>
           <ul className="detail-list detail-list--large reveal">
-            {GET_INVOLVED.map((item) => (
+            {t.involved.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
@@ -425,13 +244,13 @@ function CPPLearnMore() {
       {/* HOW TO DONATE */}
       <section className="goals-section">
         <div className="goals-header reveal">
-          <div className="section-eyebrow">How to Donate</div>
+          <div className="section-eyebrow">{t.donateEyebrow}</div>
           <h2 className="section-title" style={{ margin: "0 auto", textAlign: "center" }}>
-            Two ways to <em>contribute</em>
+            {t.donateTitle}
           </h2>
         </div>
         <div className="goals-grid goals-grid--2x2 reveal">
-          {DONATE_METHODS.map((d) => (
+          {t.donateMethods.map((d) => (
             <div className="goal-card" key={d.title}>
               <h3 className="goal-title">{d.title}</h3>
               <ul className="detail-list">
@@ -448,29 +267,29 @@ function CPPLearnMore() {
       <section className="section--tint">
         <div className="section-wrap">
           <div className="goals-header reveal" style={{ margin: "0 0 56px" }}>
-            <div className="section-eyebrow">Past Beneficiaries</div>
+            <div className="section-eyebrow">{t.pastEyebrow}</div>
             <h2 className="section-title" style={{ margin: "0 auto", textAlign: "center" }}>
-              More on who we've <em>supported</em>
+              {t.pastTitle}
             </h2>
           </div>
           <div className="goals-grid goals-grid--2x2 reveal">
             {PAST_BENEFICIARIES.map((b) => (
-              <div className="goal-card" key={b.year}>
+              <div className="goal-card" key={b.id}>
                 <span className="event-tag">{b.year}</span>
                 <h3 className="goal-title" style={{ marginTop: "16px" }}>
-                  {b.name}
+                  {t.past[b.id].name}
                 </h3>
                 <p className="goal-desc" style={{ marginBottom: "8px", fontStyle: "italic" }}>
-                  {b.tag}
+                  {t.past[b.id].tag}
                 </p>
-                <p className="goal-desc">{b.desc}</p>
+                <p className="goal-desc">{t.past[b.id].desc}</p>
                 <a
                   href={b.link}
                   target="_blank"
                   rel="noreferrer"
                   className="org-link"
                 >
-                  Visit {b.linkLabel} →
+                  {t.visitSite(b.linkLabel)}
                 </a>
               </div>
             ))}
@@ -482,12 +301,8 @@ function CPPLearnMore() {
       <section>
         <div className="section-wrap">
           <div className="contact-card reveal">
-            <h3 className="goal-title">Questions About CPP?</h3>
-            <p className="goal-desc">
-              For CPP inquiries, feedback, or concerns, reach out to the UNAVSA
-              CPP Operations Committee — please don't contact beneficiary
-              organizations directly.
-            </p>
+            <h3 className="goal-title">{t.questionsTitle}</h3>
+            <p className="goal-desc">{t.questionsText}</p>
             <div className="contact-links">
               <a href="mailto:cpp.operations@unavsa.org" className="btn-primary">
                 cpp.operations@unavsa.org

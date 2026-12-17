@@ -1,43 +1,147 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<!-- Every page is listed once per language, and each entry links to both versions. -->
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+>
   <url>
     <loc>https://northwestvsa.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://northwestvsa.com/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://northwestvsa.com/vi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://northwestvsa.com/" />
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://northwestvsa.com/vi</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://northwestvsa.com/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://northwestvsa.com/vi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://northwestvsa.com/" />
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://northwestvsa.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://northwestvsa.com/about" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://northwestvsa.com/vi/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://northwestvsa.com/about" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://northwestvsa.com/vi/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://northwestvsa.com/about" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://northwestvsa.com/vi/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://northwestvsa.com/about" />
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://northwestvsa.com/events</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://northwestvsa.com/events" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://northwestvsa.com/vi/events" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://northwestvsa.com/events" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://northwestvsa.com/vi/events</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://northwestvsa.com/events" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://northwestvsa.com/vi/events" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://northwestvsa.com/events" />
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://northwestvsa.com/cpp</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://northwestvsa.com/cpp" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://northwestvsa.com/vi/cpp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://northwestvsa.com/cpp" />
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://northwestvsa.com/vi/cpp</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://northwestvsa.com/cpp" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://northwestvsa.com/vi/cpp" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://northwestvsa.com/cpp" />
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://northwestvsa.com/cpp/learn-more</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://northwestvsa.com/cpp/learn-more" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://northwestvsa.com/vi/cpp/learn-more" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://northwestvsa.com/cpp/learn-more" />
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://northwestvsa.com/vi/cpp/learn-more</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://northwestvsa.com/cpp/learn-more" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://northwestvsa.com/vi/cpp/learn-more" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://northwestvsa.com/cpp/learn-more" />
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://northwestvsa.com/opportunities</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://northwestvsa.com/opportunities" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://northwestvsa.com/vi/opportunities" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://northwestvsa.com/opportunities" />
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://northwestvsa.com/vi/opportunities</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://northwestvsa.com/opportunities" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://northwestvsa.com/vi/opportunities" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://northwestvsa.com/opportunities" />
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://northwestvsa.com/teams</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://northwestvsa.com/teams" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://northwestvsa.com/vi/teams" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://northwestvsa.com/teams" />
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://northwestvsa.com/vi/teams</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://northwestvsa.com/teams" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://northwestvsa.com/vi/teams" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://northwestvsa.com/teams" />
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://northwestvsa.com/donations</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://northwestvsa.com/donations" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://northwestvsa.com/vi/donations" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://northwestvsa.com/donations" />
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://northwestvsa.com/vi/donations</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://northwestvsa.com/donations" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://northwestvsa.com/vi/donations" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://northwestvsa.com/donations" />
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://northwestvsa.com/constitution</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://northwestvsa.com/constitution" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://northwestvsa.com/vi/constitution" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://northwestvsa.com/constitution" />
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://northwestvsa.com/vi/constitution</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://northwestvsa.com/constitution" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://northwestvsa.com/vi/constitution" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://northwestvsa.com/constitution" />
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://northwestvsa.com/policies</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://northwestvsa.com/policies" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://northwestvsa.com/vi/policies" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://northwestvsa.com/policies" />
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://northwestvsa.com/vi/policies</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://northwestvsa.com/policies" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://northwestvsa.com/vi/policies" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://northwestvsa.com/policies" />
     <priority>0.4</priority>
   </url>
 </urlset>

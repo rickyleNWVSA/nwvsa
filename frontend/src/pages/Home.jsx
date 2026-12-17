@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar/Navbar.jsx";
 import Footer from "../components/Footer/Footer.jsx";
 import useScrollReveal from "../hooks/useScrollReveal.js";
+import { messages } from "../i18n/index.js";
 import "./Home.css";
 
 /*
@@ -16,6 +17,8 @@ import "./Home.css";
  *   - Donate                                 → /donations
  * The hero buttons below link out to those pages.
  */
+const t = messages.home;
+
 function Home() {
   // Shared entrance animations (reveal, stagger, nav blur, stat fade-in).
   useScrollReveal();
@@ -26,23 +29,14 @@ function Home() {
 
       {/* HERO */}
       <section className="hero">
-        <div className="hero-eyebrow">Est. 2008 · Pacific Northwest</div>
+        <div className="hero-eyebrow">{t.eyebrow}</div>
         <h1 className="hero-title">
-          Inspiring <em>Vietnamese</em>
-          <br />
-          students across the Northwest
+          {t.title}
         </h1>
-        <p className="hero-sub">
-          A voluntary, non-partisan community built on transformative
-          leadership, experiential learning, and close-knit mentorship.
-        </p>
+        <p className="hero-sub">{t.intro}</p>
         <div className="hero-actions">
-          <Link to="/about" className="btn-primary">
-            Discover NWVSA
-          </Link>
-          <Link to="/donations" className="btn-outline">
-            Support Our Mission
-          </Link>
+          <Link to="/about" className="btn-primary">{t.discover}</Link>
+          <Link to="/donations" className="btn-outline">{t.support}</Link>
         </div>
       </section>
 
@@ -52,19 +46,19 @@ function Home() {
           <div className="stat-num">
             <em>17</em>
           </div>
-          <div className="stat-label">Constituent Schools</div>
+          <div className="stat-label">{t.statSchools}</div>
         </div>
         <div className="stat-item">
           <div className="stat-num">
             <em>2</em>
           </div>
-          <div className="stat-label">States WA & OR</div>
+          <div className="stat-label">{t.statStates}</div>
         </div>
         <div className="stat-item">
           <div className="stat-num">
             <em>17</em>
           </div>
-          <div className="stat-label">Years of Impact</div>
+          <div className="stat-label">{t.statYears}</div>
         </div>
       </div>
 

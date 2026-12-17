@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import usePageMeta from "../hooks/usePageMeta.js";
 import useScrollToTop from "../hooks/useScrollToTop.js";
 import Home from "../pages/Home.jsx";
 import MeetTheTeams from "../pages/MeetTheTeams.jsx";
@@ -23,9 +24,13 @@ import AlbumCarouselDemo from "../pages/AlbumCarouselDemo.jsx";
  * To add a page:
  *   1. import it above
  *   2. add a <Route path="/your-path" element={<YourPage />} />
+ *
+ * Vietnamese addresses (/vi/your-path) need no extra routes: main.jsx gives
+ * the router a /vi prefix on those pages, so this one list covers both.
  */
 function AppRoutes() {
   useScrollToTop();
+  usePageMeta();
 
   return (
     <Routes>

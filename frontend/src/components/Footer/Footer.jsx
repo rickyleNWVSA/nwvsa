@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { localizePath, messages } from "../../i18n/index.js";
 import "./Footer.css";
 
 /*
@@ -11,8 +12,11 @@ import "./Footer.css";
  * Link types, matching the convention in Navbar.jsx:
  *   - <Link> for plain page routes (client-side, no reload).
  *   - <a href="/path#id"> for links into a specific section of a page, so the
- *     browser does a real navigation and natively scrolls to the anchor.
+ *     browser does a real navigation and natively scrolls to the anchor. These
+ *     bypass the router, so localizePath keeps them in the current language.
  */
+const t = messages.common.footer;
+
 function Footer() {
   return (
     <footer>
@@ -21,10 +25,7 @@ function Footer() {
           <div className="footer-brand">
             <span>NWVSA</span>
           </div>
-          <p className="footer-tagline">
-            Inspiring Vietnamese students all over the Pacific Northwest since
-            2008.
-          </p>
+          <p className="footer-tagline">{t.tagline}</p>
           <div style={{ marginTop: "20px" }}>
             <a
               href="mailto:eboard@nwvsa.org"
@@ -39,70 +40,67 @@ function Footer() {
           </div>
         </div>
         <div className="footer-col">
-          <h4>Organization</h4>
+          <h4>{t.organization}</h4>
           <ul>
             <li>
-              <Link to="/about">Mission & Values</Link>
+              <Link to="/about">{t.mission}</Link>
             </li>
             <li>
-              <Link to="/constitution">Constitution</Link>
+              <Link to="/constitution">{t.constitution}</Link>
             </li>
             <li>
-              <Link to="/policies">Policies</Link>
+              <Link to="/policies">{t.policies}</Link>
             </li>
             <li>
-              <a href="mailto:eboard@nwvsa.org">Contact Us</a>
+              <a href="mailto:eboard@nwvsa.org">{t.contact}</a>
             </li>
           </ul>
         </div>
         <div className="footer-col">
-          <h4>Meet the Team</h4>
+          <h4>{t.team}</h4>
           <ul>
             <li>
-              <a href="/teams#executive">Executive Board</a>
+              <a href={localizePath("/teams#executive")}>{t.executive}</a>
             </li>
             <li>
-              <a href="/teams#cabinet">Cabinet Board</a>
+              <a href={localizePath("/teams#cabinet")}>{t.cabinet}</a>
             </li>
             <li>
-              <a href="/teams#directors">Board of Directors</a>
+              <a href={localizePath("/teams#directors")}>{t.directors}</a>
             </li>
             <li>
-              <Link to="/teams">ICC</Link>
+              <Link to="/teams">{t.icc}</Link>
             </li>
           </ul>
         </div>
         <div className="footer-col">
-          <h4>Get Involved</h4>
+          <h4>{t.getInvolved}</h4>
           <ul>
             <li>
-              <Link to="/events">Events</Link>
+              <Link to="/events">{t.events}</Link>
             </li>
             <li>
-              <Link to="/cpp">CPP Program</Link>
+              <Link to="/cpp">{t.cpp}</Link>
             </li>
             <li>
-              <Link to="/opportunities">Opportunities</Link>
+              <Link to="/opportunities">{t.opportunities}</Link>
             </li>
             <li>
-              <Link to="/donations">Donate</Link>
+              <Link to="/donations">{t.donate}</Link>
             </li>
           </ul>
         </div>
       </div>
       <div className="footer-bottom">
         <div className="footer-legal">
-          <span>
-            © 2026 Northwest Vietnamese Student Association. All rights
-            reserved.
-          </span>
+          <span>{t.copyright}</span>
           <a
             className="footer-powered-by"
             href="https://www.interserver.net"
             target="_blank"
             rel="noreferrer"
           >
-            Powered by InterServer
+            {t.poweredBy}
           </a>
         </div>
         <div className="footer-social">
@@ -120,7 +118,7 @@ function Footer() {
           >
             Flickr
           </a>
-          <a href="mailto:northwestvsa@gmail.com">Email</a>
+          <a href="mailto:northwestvsa@gmail.com">{t.email}</a>
         </div>
       </div>
     </footer>

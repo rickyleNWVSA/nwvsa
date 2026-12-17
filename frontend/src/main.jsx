@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
+import { lang } from "./i18n/index.js";
 import "./styles/globals.css";
 import App from "./App.jsx";
 
@@ -14,9 +15,14 @@ if ("scrollRestoration" in window.history) {
   window.history.scrollRestoration = "manual";
 }
 
+// Tells browsers and screen readers which language the page is in, and turns on
+// the html[lang="vi"] styles.
+document.documentElement.lang = lang;
+
+// On Vietnamese pages every route and <Link> sits under /vi.
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={lang === "vi" ? "/vi" : "/"}>
       <App />
     </BrowserRouter>
   </StrictMode>,

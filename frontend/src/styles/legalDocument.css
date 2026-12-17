@@ -30,6 +30,18 @@
   text-align: center;
 }
 
+/* "The English version is official" notice on translated documents. */
+.doc-note {
+  margin-bottom: 56px;
+  padding: 16px 20px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  background: var(--off-white);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--dark);
+}
+
 /* ── Heading hierarchy ── */
 .doc-article {
   font-family: var(--font-display);

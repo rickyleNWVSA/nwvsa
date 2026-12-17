@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar/Navbar.jsx";
 import Footer from "../components/Footer/Footer.jsx";
 import useScrollReveal from "../hooks/useScrollReveal.js";
+import { messages } from "../i18n/index.js";
 import "./Opportunities.css";
 
 /*
@@ -10,7 +11,8 @@ import "./Opportunities.css";
  *
  * Positions are grouped by type (Cabinet, Event), each rendered as its own
  * section. A group with no roles shows a "none open right now" message, so to
- * post a new role just add it to the right array below.
+ * post a new role just add an id to the right array below, and its wording to
+ * i18n/<language>/opportunities.jsx.
  *
  * Each role card opens a modal with that role's details. Roles without
  * `details` show a "more information coming soon" message instead.
@@ -20,68 +22,34 @@ import "./Opportunities.css";
  * `applyUrl` gets no Apply button anywhere.
  */
 
+const t = messages.opportunities;
+
 const CABINET_APPLY_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSdcYdWR6v3zukG-5OLPDMKWR8yJm_A2YLXb4m7WqKRO-S407w/viewform?pli=1";
 // Set this once the Event Positions application form is ready.
 const EVENT_APPLY_URL = null;
 
-const CABINET_ROLES = [
-  {
-    title: "Community Outreach Coordinator",
-    details: {
-      objective:
-        "Develop relationships with strategic groups within the Northwest region including community organizations, Vietnamese-community leaders, and NWVSA alumni as well as support initiatives to ensure financial sustainability for the region.",
-      responsibilities: [
-        "Develop an outreach strategy to connect NWVSA to former, current, and potential sponsors/donors/community organizations",
-        "Define ways VSAs can engage with community organizations and maintain relationships",
-        "Communicate opportunities to partner VSAs and NWVSA constituents",
-        "Collaborate with Civic Engagement Coordinator on projects",
-        "Coordinate with Treasurer to ensure sponsorship goals are being met including creating scholarship opportunities",
-        "Support Board of Directors Financial Advisor audit NWVSA transactions",
-      ],
-      note: "You do not need to be an alumni to assume this position.",
-    },
-  },
-  {
-    title: "Civic Engagement Coordinator",
-    details: {
-      objective:
-        "Develop and maintain relationships with organizations who have reached out to NWVSA for collaboration, support or partnership.",
-      responsibilities: [
-        "Be knowledgeable and educate the ICC and surrounding communities of CPPs",
-        "Develop and deliver workshops, presentations and materials for ICC VSA’s to use in their VSAs",
-        "Define ways VSAs within the region can engage in civic engagement",
-        "Develop a plan for community involvement",
-        "Sustain engagement and alignment with NWVSA’s community partners",
-        "Assist ICC VSA’s in coordinating with NWVSA’s community partners",
-      ],
-    },
-  },
-  { title: "Media Coordinator" },
-  { title: "Graphic Designer" },
-];
+// Role ids. Each role's title and details are in
+// i18n/<language>/opportunities.jsx under roles.<id>.
+const CABINET_ROLES = ["outreach", "civic", "media", "graphic"];
 
-// No event positions yet — add roles here (same shape as CABINET_ROLES).
+// No event positions yet — add role ids here.
 const EVENT_ROLES = [];
 
 const POSITION_GROUPS = [
   {
     id: "cabinet",
-    label: "Cabinet Positions",
-    roleLabel: "Cabinet Position",
     roles: CABINET_ROLES,
     applyUrl: CABINET_APPLY_URL,
   },
   {
     id: "event",
-    label: "Event Positions",
-    roleLabel: "Event Position",
     roles: EVENT_ROLES,
     applyUrl: EVENT_APPLY_URL,
   },
 ];
 
-function ApplyButton({ href, children = "Apply Now →" }) {
+function ApplyButton({ href, children = t.applyNow }) {
   return (
     <a
       className="btn-primary"
@@ -122,7 +90,7 @@ function RoleModal({ role, onClose }) {
           <button
             type="button"
             className="role-modal-close"
-            aria-label="Close role details"
+            aria-label={t.close}
             onClick={() => dialogRef.current.close()}
           >
             ×
@@ -135,10 +103,10 @@ function RoleModal({ role, onClose }) {
 
           {role.details ? (
             <>
-              <h3 className="role-modal-heading">Objective</h3>
+              <h3 className="role-modal-heading">{t.objective}</h3>
               <p className="role-modal-text">{role.details.objective}</p>
 
-              <h3 className="role-modal-heading">Responsibilities</h3>
+              <h3 className="role-modal-heading">{t.responsibilities}</h3>
               <ul className="role-modal-list">
                 {role.details.responsibilities.map((item) => (
                   <li key={item}>{item}</li>
@@ -147,15 +115,12 @@ function RoleModal({ role, onClose }) {
 
               {role.details.note && (
                 <p className="role-modal-note">
-                  <strong>Note:</strong> {role.details.note}
+                  <strong>{t.note}</strong> {role.details.note}
                 </p>
               )}
             </>
           ) : (
-            <p className="role-modal-text role-modal-soon">
-              More information about this role is coming soon. Check back
-              later!
-            </p>
+            <p className="role-modal-text role-modal-soon">{t.comingSoon}</p>
           )}
 
           {role.applyUrl && (
@@ -183,16 +148,11 @@ function Opportunities() {
           className="section-wrap"
           style={{ maxWidth: "760px", textAlign: "center", margin: "0 auto" }}
         >
-          <div className="section-eyebrow">Get Involved</div>
+          <div className="section-eyebrow">{t.eyebrow}</div>
           <h2 className="section-title" style={{ margin: "0 auto" }}>
-            Join the <em>team</em>
+            {t.title}
           </h2>
-          <p className="section-body" style={{ margin: "20px auto 0" }}>
-            NWVSA is always looking for passionate students and young
-            professionals to help lead our programs and events. Click on any
-            open position below to read its role description, then apply for
-            the position that fits you best.
-          </p>
+          <p className="section-body" style={{ margin: "20px auto 0" }}>{t.intro}</p>
         </div>
       </section>
 
@@ -200,39 +160,39 @@ function Opportunities() {
       <section className="events-section">
         <div className="events-header reveal">
           <div>
-            <div className="section-eyebrow">Now Recruiting</div>
+            <div className="section-eyebrow">{t.openEyebrow}</div>
             <h2 className="section-title">
-              Open <em>positions</em>
+              {t.openTitle}
             </h2>
           </div>
         </div>
         {POSITION_GROUPS.map((group) => (
           <div key={group.id} className="role-group">
-            <h3 className="role-group-title reveal">{group.label}</h3>
+            <h3 className="role-group-title reveal">{t.groups[group.id].label}</h3>
 
             {group.roles.length > 0 ? (
               <div className="events-grid reveal">
-                {group.roles.map((role) => (
+                {group.roles.map((id) => (
                   <button
-                    key={role.title}
+                    key={id}
                     type="button"
                     className="event-card role-card"
                     onClick={() =>
                       setSelectedRole({
-                        ...role,
-                        group: group.roleLabel,
+                        ...t.roles[id],
+                        group: t.groups[group.id].roleLabel,
                         applyUrl: group.applyUrl,
                       })
                     }
                   >
                     <div className="event-card-top">
-                      <h4 className="event-title">{role.title}</h4>
+                      <h4 className="event-title">{t.roles[id].title}</h4>
                     </div>
                     <div className="event-card-bottom">
                       <span
                         style={{ fontSize: "13px", color: "var(--mid-gray)" }}
                       >
-                        View role details
+                        {t.viewRole}
                       </span>
                       <div className="event-arrow">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -245,21 +205,18 @@ function Opportunities() {
               </div>
             ) : (
               <p className="role-group-empty reveal">
-                There are no {group.label.toLowerCase()} open right now. Check
-                back soon!
+                {t.groups[group.id].empty}
               </p>
             )}
           </div>
         ))}
 
         <div className="reveal opportunities-apply">
-          <p className="section-body" style={{ margin: "0 auto 24px" }}>
-            Found a role that fits? Submit your application below.
-          </p>
+          <p className="section-body" style={{ margin: "0 auto 24px" }}>{t.foundRole}</p>
           <div className="opportunities-apply-buttons">
             {POSITION_GROUPS.filter((group) => group.applyUrl).map((group) => (
               <ApplyButton key={group.id} href={group.applyUrl}>
-                Apply for {group.label} →
+                {t.groups[group.id].apply}
               </ApplyButton>
             ))}
           </div>
@@ -278,8 +235,7 @@ function Opportunities() {
               fontWeight: 500,
             }}
           >
-            Looking to give back instead? Explore the Collective Philanthropy
-            Project →
+            {t.cppLink}
           </Link>
         </div>
       </section>

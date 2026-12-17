@@ -1,5 +1,8 @@
 import { useState } from 'react'
+import { messages } from '../../i18n/index.js'
 import './FlipBook.css'
+
+const t = messages.common.book
 
 /*
  * FlipBook — a CSS-driven page-turn "book".
@@ -154,14 +157,14 @@ export default function FlipBook({
       <div className="flipbook">
         {/* FRONT COVER */}
         <div className="front-cover">
-          <label htmlFor={`${id}-cover-toggle`} aria-label="Open book" />
+          <label htmlFor={`${id}-cover-toggle`} aria-label={t.open} />
           {/* Content sits on its own face that hides when the cover flips open,
               so the title/logo never show up mirrored on the back. */}
           <div className="cover-face">
             {logo ? <img className="cover-logo" src={logo} alt="" /> : null}
             <div className="cover-eyebrow">{subtitle}</div>
             <h2 className="cover-title">{title}</h2>
-            <div className="cover-hint">Click to open ▸</div>
+            <div className="cover-hint">{t.clickToOpen}</div>
           </div>
         </div>
 
@@ -171,11 +174,11 @@ export default function FlipBook({
           return (
             <div className={`leaf leaf-${i}`} key={i}>
               <div className="leaf-face front">
-                <label htmlFor={`${id}-leaf-${i}-toggle`} aria-label="Turn page" />
+                <label htmlFor={`${id}-leaf-${i}-toggle`} aria-label={t.turnPage} />
                 <div className="leaf-content">{leaf.front}</div>
               </div>
               <div className="leaf-face back">
-                <label htmlFor={`${id}-leaf-${i}-toggle`} aria-label="Previous page" />
+                <label htmlFor={`${id}-leaf-${i}-toggle`} aria-label={t.previousPage} />
                 <div className="leaf-content">{leaf.back}</div>
               </div>
             </div>
@@ -185,14 +188,14 @@ export default function FlipBook({
         {/* BACK COVER */}
         <div className="back-cover">
           <div className="cover-eyebrow">{subtitle}</div>
-          <div className="cover-hint">The End</div>
+          <div className="cover-hint">{t.theEnd}</div>
         </div>
 
         {/* Hidden until the cover is open (see coverCss above). */}
         <button
           type="button"
           className="page-nav-btn page-close-btn"
-          aria-label="Close book"
+          aria-label={t.close}
           onClick={closeBook}
         >
           ×
@@ -206,7 +209,7 @@ export default function FlipBook({
             <button
               type="button"
               className="page-nav-btn page-prev-btn"
-              aria-label="Previous page"
+              aria-label={t.previousPage}
               onClick={prevPage}
             >
               ‹
@@ -217,7 +220,7 @@ export default function FlipBook({
             <button
               type="button"
               className="page-nav-btn page-next-btn"
-              aria-label="Next page"
+              aria-label={t.nextPage}
               onClick={nextPage}
             >
               ›

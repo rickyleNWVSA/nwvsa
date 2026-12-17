@@ -1,8 +1,10 @@
 import Navbar from "../components/Navbar/Navbar.jsx";
 import Footer from "../components/Footer/Footer.jsx";
 import useScrollReveal from "../hooks/useScrollReveal.js";
+import { lang, messages } from "../i18n/index.js";
 import { renderDocBlock } from "../components/LegalDocument/LegalDocument.jsx";
-import { ZERO_TOLERANCE_BLOCKS } from "./policiesContent.js";
+import { ZERO_TOLERANCE_BLOCKS as ENGLISH_BLOCKS } from "./policiesContent.js";
+import { ZERO_TOLERANCE_BLOCKS as VIETNAMESE_BLOCKS } from "./policiesContent.vi.js";
 
 /*
  * Policies — NWVSA's standing policies, in full: Zero Tolerance (bullying,
@@ -19,6 +21,9 @@ import { ZERO_TOLERANCE_BLOCKS } from "./policiesContent.js";
  * so no page repeats an image another page already shows.
  */
 
+const t = messages.policies;
+const BLOCKS = lang === "vi" ? VIETNAMESE_BLOCKS : ENGLISH_BLOCKS;
+
 function Policies() {
   useScrollReveal();
 
@@ -28,15 +33,11 @@ function Policies() {
 
       <section className="section--tint">
         <div className="section-wrap section-wrap--doc">
-          <div className="section-eyebrow reveal">Governance</div>
+          <div className="section-eyebrow reveal">{t.eyebrow}</div>
           <h2 className="section-title reveal">
-            Our <em>Policies</em>
+            {t.title}
           </h2>
-          <p className="section-body reveal">
-            Standards every NWVSA event and space is held to — our
-            zero-tolerance policy on bullying, discrimination, and
-            harassment.
-          </p>
+          <p className="section-body reveal">{t.intro}</p>
         </div>
       </section>
 
@@ -44,13 +45,17 @@ function Policies() {
         <figure className="doc-figure reveal" style={{ marginTop: 0 }}>
           <img
             src="/images/NWVSA_Summit2025_Photo3.jpg"
-            alt="NWVSA members seated together at the 2025 Leadership Summit"
+            alt={t.photoAlt}
             loading="lazy"
           />
-          <figcaption>NWVSA Leadership Summit, 2025</figcaption>
+          <figcaption>{t.photoCaption}</figcaption>
         </figure>
 
-        {ZERO_TOLERANCE_BLOCKS.map((block, i) => renderDocBlock(block, `zt-${i}`))}
+        {t.officialVersionNote && (
+          <p className="doc-note">{t.officialVersionNote}</p>
+        )}
+
+        {BLOCKS.map((block, i) => renderDocBlock(block, `zt-${i}`))}
       </article>
 
       <Footer />

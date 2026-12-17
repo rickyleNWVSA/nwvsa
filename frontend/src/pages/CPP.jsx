@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar/Navbar.jsx";
 import Footer from "../components/Footer/Footer.jsx";
 import useScrollReveal from "../hooks/useScrollReveal.js";
+import { messages } from "../i18n/index.js";
 import "./CPP.css";
 
 /*
@@ -14,61 +15,38 @@ import "./CPP.css";
  * cards) so it matches the rest of the site.
  */
 
-// The four phases of a CPP cycle.
-const COMPONENTS = [
-  {
-    title: "Selection",
-    desc: "Nonprofits apply, and the top applicants are voted on at UNAVSA's Annual Leadership Conference to become the year's beneficiary.",
-  },
-  {
-    title: "Campaign",
-    desc: "Regions raise awareness and drive fundraising on behalf of the selected beneficiary organization.",
-  },
-  {
-    title: "Audit",
-    desc: "Funds are tracked to ensure they are appropriately distributed and that the project reaches completion.",
-  },
-  {
-    title: "Engagement",
-    desc: "Relationships with past beneficiaries are maintained and the real-world impact of each project is showcased.",
-  },
-];
-
 // Beneficiary organizations by cycle (most recent first). `logo: true` means
 // the image is a brand mark (contained on white) rather than a program photo.
-// Each card links out to the organization's own site.
+// Each card links out to the organization's own site. Names and descriptions
+// are in i18n/<language>/cpp.jsx under beneficiaries.<id>.
 const BENEFICIARIES = [
   {
+    id: "vnah",
     year: "2025–2026",
-    name: "Vietnam Assistance for the Handicapped (VNAH)",
-    desc: "Supporting vocational rehabilitation and training for children with disabilities through a café/canteen model in Ho Chi Minh City.",
     img: "/images/Sponsorships/VNANH-Logo.png",
-    alt: "VNAH logo",
     logo: true,
     link: "https://www.vnah-hev.org/",
     linkLabel: "vnah-hev.org",
   },
   {
+    id: "vhc",
     year: "2024–2025",
-    name: "Vietnam Health Clinic",
-    desc: "Expanding mobile health services for communities across rural Central Vietnam.",
     img: "/images/Sponsorships/VietnamHealthClinic.png",
-    alt: "Vietnam Health Clinic logo",
     logo: true,
     link: "https://vnhealthclinic.org",
     linkLabel: "vnhealthclinic.org",
   },
   {
+    id: "rps",
     year: "2023–2024",
-    name: "Rock-Paper-Scissors Children's Fund",
-    desc: "Providing arts education for underprivileged children in Vietnam.",
     img: "/images/00RPSLogo1_Small-1024x571-1-400x223.webp",
-    alt: "Rock-Paper-Scissors Children's Fund logo",
     logo: true,
     link: "https://rockpaperscissorschildrensfund.org",
     linkLabel: "rockpaperscissorschildrensfund.org",
   },
 ];
+
+const t = messages.cpp;
 
 function CPP() {
   useScrollReveal();
@@ -82,25 +60,18 @@ function CPP() {
         <div className="section-wrap">
           <div className="about reveal">
             <div>
-              <div className="section-eyebrow">Collective Philanthropy Project</div>
+              <div className="section-eyebrow">{t.eyebrow}</div>
               <h2 className="section-title">
-                Giving back, <em>together</em>
+                {t.title}
               </h2>
-              <p className="section-body">
-                The Collective Philanthropy Project (CPP) assists North American
-                Vietnamese nonprofit and philanthropic organizations to better
-                achieve their mission through collective and collaborative
-                partnership with UNAVSA. Each year, students and community
-                organizations rally behind a single beneficiary — raising
-                awareness, funds, and lasting support.
-              </p>
+              <p className="section-body">{t.intro}</p>
               <div style={{ marginTop: "36px" }}>
                 <Link
                   to="/cpp/learn-more"
                   className="btn-primary"
                   style={{ fontSize: "14px", padding: "12px 28px" }}
                 >
-                  Learn More →
+                  {t.learnMore}
                 </Link>
               </div>
               <div
@@ -119,11 +90,11 @@ function CPP() {
                     color: "var(--mid-gray)",
                   }}
                 >
-                  In partnership with
+                  {t.partnership}
                 </span>
                 <img
                   src="/images/unnamed-400x400.webp"
-                  alt="UNAVSA logo"
+                  alt={t.partnerLogoAlt}
                   style={{ height: "38px", width: "auto" }}
                   loading="lazy"
                 />
@@ -132,12 +103,8 @@ function CPP() {
             <div className="about-visual">
               <div className="about-card">
                 <div className="about-card-accent"></div>
-                <p className="about-card-text">
-                  "Assisting North American Vietnamese nonprofit organizations to
-                  better achieve their mission through collective and
-                  collaborative partnership."
-                </p>
-                <div className="about-card-footer">In partnership with UNAVSA</div>
+                <p className="about-card-text">{t.quote}</p>
+                <div className="about-card-footer">{t.quoteSource}</div>
               </div>
               <div className="about-year-badge">CPP</div>
             </div>
@@ -148,16 +115,16 @@ function CPP() {
       {/* HOW CPP WORKS */}
       <section className="goals-section">
         <div className="goals-header reveal">
-          <div className="section-eyebrow">How It Works</div>
+          <div className="section-eyebrow">{t.stepsEyebrow}</div>
           <h2
             className="section-title"
             style={{ margin: "0 auto", textAlign: "center" }}
           >
-            Four steps of <em>collective giving</em>
+            {t.stepsTitle}
           </h2>
         </div>
         <div className="goals-grid goals-grid--2x2 reveal">
-          {COMPONENTS.map((c) => (
+          {t.steps.map((c) => (
             <div className="goal-card" key={c.title}>
               <h3 className="goal-title">{c.title}</h3>
               <p className="goal-desc">{c.desc}</p>
@@ -168,23 +135,17 @@ function CPP() {
 
       {/* FELLOWSHIP */}
       <section className="mission-section">
-        <div className="mission-quote reveal">
-          The CPP Fellowship is a 3-month personalized experience that places
-          fellows with a beneficiary organization — offering hands-on nonprofit
-          experience, skill development, and a stipend.
-        </div>
-        <div className="mission-attr reveal" style={{ animationDelay: "0.2s" }}>
-          Open to anyone within the UNAVSA space
-        </div>
+        <div className="mission-quote reveal">{t.fellowship}</div>
+        <div className="mission-attr reveal" style={{ animationDelay: "0.2s" }}>{t.fellowshipOpenTo}</div>
       </section>
 
       {/* BENEFICIARIES */}
       <section className="events-section">
         <div className="events-header reveal">
           <div>
-            <div className="section-eyebrow">Beneficiaries</div>
+            <div className="section-eyebrow">{t.beneficiariesEyebrow}</div>
             <h2 className="section-title">
-              Who we've <em>supported</em>
+              {t.beneficiariesTitle}
             </h2>
           </div>
         </div>
@@ -195,18 +156,18 @@ function CPP() {
               href={b.link}
               target="_blank"
               rel="noreferrer"
-              key={b.year}
+              key={b.id}
             >
               <img
                 className={`event-photo${b.logo ? " event-photo--logo" : ""}`}
                 src={b.img}
-                alt={b.alt}
+                alt={t.beneficiaries[b.id].alt}
                 loading="lazy"
               />
               <div className="event-card-top">
                 <span className="event-tag">{b.year}</span>
-                <h3 className="event-title">{b.name}</h3>
-                <p className="event-desc">{b.desc}</p>
+                <h3 className="event-title">{t.beneficiaries[b.id].name}</h3>
+                <p className="event-desc">{t.beneficiaries[b.id].desc}</p>
               </div>
               <div className="event-card-bottom">
                 <span style={{ fontSize: "13px", color: "var(--mid-gray)" }}>

@@ -1,8 +1,10 @@
 import Navbar from "../components/Navbar/Navbar.jsx";
 import Footer from "../components/Footer/Footer.jsx";
 import useScrollReveal from "../hooks/useScrollReveal.js";
+import { lang, messages } from "../i18n/index.js";
 import { renderDocBlock } from "../components/LegalDocument/LegalDocument.jsx";
-import CONSTITUTION_BLOCKS from "./constitutionContent.js";
+import ENGLISH_BLOCKS from "./constitutionContent.js";
+import VIETNAMESE_BLOCKS from "./constitutionContent.vi.js";
 
 /*
  * Constitution — NWVSA's governing document, in full.
@@ -23,9 +25,16 @@ import CONSTITUTION_BLOCKS from "./constitutionContent.js";
  * within each Article are untouched, since those weren't affected.
  */
 
+const BLOCKS = lang === "vi" ? VIETNAMESE_BLOCKS : ENGLISH_BLOCKS;
+
 // Insert the second photo right before this heading, as a breather partway
-// through the document (first photo sits in the intro).
-const SECOND_PHOTO_BEFORE = "ARTICLE VIII - Amendments";
+// through the document (first photo sits in the intro). Found by position in
+// the English text, since both languages have the same blocks in the same order.
+const SECOND_PHOTO_INDEX = ENGLISH_BLOCKS.findIndex(
+  (block) => block.text === "ARTICLE VIII - Amendments",
+);
+
+const t = messages.constitution;
 
 function Constitution() {
   useScrollReveal();
@@ -36,15 +45,11 @@ function Constitution() {
 
       <section className="section--tint">
         <div className="section-wrap section-wrap--doc">
-          <div className="section-eyebrow reveal">Governance</div>
+          <div className="section-eyebrow reveal">{t.eyebrow}</div>
           <h2 className="section-title reveal">
-            The <em>Constitution</em>
+            {t.title}
           </h2>
-          <p className="section-body reveal">
-            NWVSA's governing document — how the organization is structured,
-            how its boards are elected, and how decisions get made. In full,
-            as adopted.
-          </p>
+          <p className="section-body reveal">{t.intro}</p>
         </div>
       </section>
 
@@ -52,23 +57,27 @@ function Constitution() {
         <figure className="doc-figure reveal" style={{ marginTop: 0 }}>
           <img
             src="/images/NWVSA_Summit2025_Photo1.jpg"
-            alt="NWVSA members on stage together at the 2025 Leadership Summit"
+            alt={t.photo1Alt}
             loading="lazy"
           />
-          <figcaption>NWVSA Leadership Summit, 2025</figcaption>
+          <figcaption>{t.photoCaption}</figcaption>
         </figure>
 
-        {CONSTITUTION_BLOCKS.map((block, i) => {
+        {t.officialVersionNote && (
+          <p className="doc-note">{t.officialVersionNote}</p>
+        )}
+
+        {BLOCKS.map((block, i) => {
           const nodes = [];
-          if (block.type === "heading" && block.level === 1 && block.text === SECOND_PHOTO_BEFORE) {
+          if (i === SECOND_PHOTO_INDEX) {
             nodes.push(
               <figure className="doc-figure reveal" key={`${i}-photo`}>
                 <img
                   src="/images/NWVSA_Summit2025_Photo2.jpg"
-                  alt="NWVSA members celebrating together at the 2025 Leadership Summit"
+                  alt={t.photo2Alt}
                   loading="lazy"
                 />
-                <figcaption>NWVSA Leadership Summit, 2025</figcaption>
+                <figcaption>{t.photoCaption}</figcaption>
               </figure>,
             );
           }

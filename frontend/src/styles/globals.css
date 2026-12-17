@@ -173,3 +173,21 @@ section {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* ── Vietnamese type ──
+   Vietnamese stacks accents above and below letters (ệ, ổ, Ậ), which touch the
+   neighboring line at the tight line heights used for display headings. Its
+   words are short, too, so lines are evened out to avoid leaving one alone. */
+html[lang="vi"]
+  :is(
+    .hero-title,
+    .section-title,
+    .donate-title,
+    .teams-title,
+    .icc-title,
+    .cover-title,
+    .role-modal-title
+  ) {
+  line-height: 1.25;
+  text-wrap: balance;
+}
