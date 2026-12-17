@@ -20,6 +20,34 @@ npm install
 npm run dev
 ```
 
+### English and Vietnamese
+
+Every page exists in both languages: `/about` is English and `/vi/about` is
+Vietnamese. The `EN | VI` switch in the nav bar moves between them.
+
+The wording is kept in text files, not in the page code:
+
+| Text | English | Vietnamese |
+|---|---|---|
+| Pages, nav bar, footer | `frontend/src/i18n/en/` | `frontend/src/i18n/vi/` |
+| Constitution | `frontend/src/pages/constitutionContent.js` | `frontend/src/pages/constitutionContent.vi.js` |
+| Policies | `frontend/src/pages/policiesContent.js` | `frontend/src/pages/policiesContent.vi.js` |
+
+There's one file per page, and `common.jsx` holds the nav bar, footer and
+album-book buttons.
+
+**To change wording**, edit the same entry in both files, then run
+`npm run check:i18n` in `frontend/`. It lists anything missing from either
+language. Page text that hasn't been translated yet shows in English.
+
+**To add text to a page**, add an entry to the English and Vietnamese files,
+then use it in the page as `{t.yourEntry}`.
+
+Names of people, schools, sponsors and event themes stay in English. The
+English Constitution and Policies are the official versions, and the
+Vietnamese pages say so. Please have a fluent speaker review new Vietnamese
+text before it goes to `main`.
+
 ### Deploying to northwestvsa.com (IntraServer)
 
 ```
