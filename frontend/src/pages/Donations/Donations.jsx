@@ -1,6 +1,6 @@
-import Navbar from "../components/Navbar/Navbar.jsx";
-import Footer from "../components/Footer/Footer.jsx";
-import useScrollReveal from "../hooks/useScrollReveal.js";
+import Navbar from "@/components/Navbar/Navbar.jsx";
+import Footer from "@/components/Footer/Footer.jsx";
+import useScrollReveal from "@/hooks/useScrollReveal.js";
 import "./Donations.css";
 
 // Sponsor logos live in /public/images/Sponsorships. Individual named sponsors

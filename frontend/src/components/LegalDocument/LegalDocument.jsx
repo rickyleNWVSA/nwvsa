@@ -1,4 +1,4 @@
-import "../../styles/legalDocument.css";
+import "./LegalDocument.css";
 
 /*
  * LegalDocument — shared rendering for long-form governing/policy pages

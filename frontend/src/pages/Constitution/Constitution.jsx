@@ -1,7 +1,7 @@
-import Navbar from "../components/Navbar/Navbar.jsx";
-import Footer from "../components/Footer/Footer.jsx";
-import useScrollReveal from "../hooks/useScrollReveal.js";
-import { renderDocBlock } from "../components/LegalDocument/LegalDocument.jsx";
+import Navbar from "@/components/Navbar/Navbar.jsx";
+import Footer from "@/components/Footer/Footer.jsx";
+import useScrollReveal from "@/hooks/useScrollReveal.js";
+import { renderDocBlock } from "@/components/LegalDocument/LegalDocument.jsx";
 import CONSTITUTION_BLOCKS from "./constitutionContent.js";
 
 /*

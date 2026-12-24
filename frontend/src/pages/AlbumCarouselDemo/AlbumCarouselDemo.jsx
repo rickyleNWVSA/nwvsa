@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import FlipBook from "../components/FlipBook/FlipBook";
+import FlipBook from "@/components/FlipBook/FlipBook.jsx";
 import "./AlbumCarouselDemo.css";
 
 /*

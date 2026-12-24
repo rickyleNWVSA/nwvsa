@@ -1,17 +1,17 @@
 import { Routes, Route } from "react-router-dom";
-import useScrollToTop from "../hooks/useScrollToTop.js";
-import Home from "../pages/Home.jsx";
-import MeetTheTeams from "../pages/MeetTheTeams.jsx";
-import About from "../pages/About.jsx";
-import Events from "../pages/Events.jsx";
-import CPP from "../pages/CPP.jsx";
-import CPPLearnMore from "../pages/CPPLearnMore.jsx";
-import Opportunities from "../pages/Opportunities.jsx";
-import Donations from "../pages/Donations.jsx";
-import Constitution from "../pages/Constitution.jsx";
-import Policies from "../pages/Policies.jsx";
+import useScrollToTop from "@/hooks/useScrollToTop.js";
+import Home from "@/pages/Home/Home.jsx";
+import MeetTheTeams from "@/pages/MeetTheTeams/MeetTheTeams.jsx";
+import About from "@/pages/About/About.jsx";
+import Events from "@/pages/Events/Events.jsx";
+import CPP from "@/pages/CPP/CPP.jsx";
+import CPPLearnMore from "@/pages/CPPLearnMore/CPPLearnMore.jsx";
+import Opportunities from "@/pages/Opportunities/Opportunities.jsx";
+import Donations from "@/pages/Donations/Donations.jsx";
+import Constitution from "@/pages/Constitution/Constitution.jsx";
+import Policies from "@/pages/Policies/Policies.jsx";
 
-import AlbumCarouselDemo from "../pages/AlbumCarouselDemo.jsx";
+import AlbumCarouselDemo from "@/pages/AlbumCarouselDemo/AlbumCarouselDemo.jsx";
 
 /*
  * AppRoutes — the single source of truth for "which URL renders which page".

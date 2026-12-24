@@ -1,9 +1,9 @@
 import { useState, useRef, useEffect } from "react";
-import FlipBook from "../components/FlipBook/FlipBook";
+import FlipBook from "@/components/FlipBook/FlipBook.jsx";
 import "./MeetTheTeams.css";
-import Navbar from "../components/Navbar/Navbar.jsx";
-import Footer from "../components/Footer/Footer.jsx";
-import useMediaQuery from "../hooks/useMediaQuery.js";
+import Navbar from "@/components/Navbar/Navbar.jsx";
+import Footer from "@/components/Footer/Footer.jsx";
+import useMediaQuery from "@/hooks/useMediaQuery.js";
 
 /*
  * MeetTheTeams — a coverflow carousel of album books.
