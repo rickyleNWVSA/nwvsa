@@ -1,19 +1,26 @@
-import Navbar from "../components/Navbar/Navbar.jsx";
-import Footer from "../components/Footer/Footer.jsx";
-import useScrollReveal from "../hooks/useScrollReveal.js";
+import Navbar from "@/components/Navbar/Navbar.jsx";
+import Footer from "@/components/Footer/Footer.jsx";
+import useScrollReveal from "@/hooks/useScrollReveal.js";
+import carbonCoreLogo from "@/assets/images/sponsors/carbon-core.png";
+import fruitRiotLogo from "@/assets/images/sponsors/fruit-riot.png";
+import lifecenterNorthwestLogo from "@/assets/images/sponsors/lifecenter-northwest.png";
+import omsiLogo from "@/assets/images/sponsors/omsi.png";
+import verveLogo from "@/assets/images/sponsors/verve.png";
+import wholeFoodsMarketLogo from "@/assets/images/sponsors/whole-foods-market.png";
+import theFrozenBeanLogo from "@/assets/images/sponsors/the-frozen-bean.png";
 import "./Donations.css";
 
-// Sponsor logos live in /public/images/Sponsorships. Individual named sponsors
+// Sponsor logos live in src/assets/images/sponsors. Individual named sponsors
 // (no logo) are rendered as styled text instead of an image — and intentionally
 // have no `url`, since a person isn't a page to link to.
 const SPONSORS = [
-  { name: "Carbon Core", img: "/images/Sponsorships/CC-LOGO-VSA.png", url: "https://carboncore.supply/" },
-  { name: "Fruit Riot", img: "/images/Sponsorships/Fruit Riot Logo 300x180.png", url: "https://fruitriot.com/" },
-  { name: "LifeCenter Northwest", img: "/images/Sponsorships/LCNW LOGO LOCKUP LARGE.png", url: "https://lcnw.org/" },
-  { name: "OMSI", img: "/images/Sponsorships/OMSI logo.png", url: "https://omsi.edu/" },
-  { name: "Verve", img: "/images/Sponsorships/Verve_Logo_-_Black2x.png", url: "https://www.vervecoffee.com/" },
-  { name: "Whole Foods Market", img: "/images/Sponsorships/Whole Foods Market Logo.png", url: "https://www.wholefoodsmarket.com/" },
-  { name: "The Frozen Bean", img: "/images/Sponsorships/the frozen bean.png", url: "https://thefrozenbean.com/" },
+  { name: "Carbon Core", img: carbonCoreLogo, url: "https://carboncore.supply/" },
+  { name: "Fruit Riot", img: fruitRiotLogo, url: "https://fruitriot.com/" },
+  { name: "LifeCenter Northwest", img: lifecenterNorthwestLogo, url: "https://lcnw.org/" },
+  { name: "OMSI", img: omsiLogo, url: "https://omsi.edu/" },
+  { name: "Verve", img: verveLogo, url: "https://www.vervecoffee.com/" },
+  { name: "Whole Foods Market", img: wholeFoodsMarketLogo, url: "https://www.wholefoodsmarket.com/" },
+  { name: "The Frozen Bean", img: theFrozenBeanLogo, url: "https://thefrozenbean.com/" },
   { name: "Teresa Do", type: "name" },
   { name: "LeAnn Mai", type: "name" },
 ];

@@ -1,4 +1,4 @@
-import AppRoutes from './router/AppRoutes.jsx'
+import AppRoutes from '@/router/AppRoutes.jsx'
 
 /*
  * App — the application shell.

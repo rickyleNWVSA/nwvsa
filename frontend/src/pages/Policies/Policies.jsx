@@ -1,8 +1,9 @@
-import Navbar from "../components/Navbar/Navbar.jsx";
-import Footer from "../components/Footer/Footer.jsx";
-import useScrollReveal from "../hooks/useScrollReveal.js";
-import { renderDocBlock } from "../components/LegalDocument/LegalDocument.jsx";
+import Navbar from "@/components/Navbar/Navbar.jsx";
+import Footer from "@/components/Footer/Footer.jsx";
+import useScrollReveal from "@/hooks/useScrollReveal.js";
+import { renderDocBlock } from "@/components/LegalDocument/LegalDocument.jsx";
 import { ZERO_TOLERANCE_BLOCKS } from "./policiesContent.js";
+import summit2025SeatedPhoto from "@/assets/images/photos/summit-2025-seated.jpg";
 
 /*
  * Policies — NWVSA's standing policies, in full: Zero Tolerance (bullying,
@@ -15,7 +16,7 @@ import { ZERO_TOLERANCE_BLOCKS } from "./policiesContent.js";
  * Outline matches Constitution.jsx: same intro-section shell, same shared
  * doc-article/doc-section/doc-list rendering from components/LegalDocument,
  * same Flickr-sourced photo breaking up the read — from the 2025 Leadership
- * Summit album, distinct from the ones Constitution.jsx uses (Photo1/Photo2)
+ * Summit album, distinct from the ones Constitution.jsx uses
  * so no page repeats an image another page already shows.
  */
 
@@ -43,7 +44,7 @@ function Policies() {
       <article className="doc-body">
         <figure className="doc-figure reveal" style={{ marginTop: 0 }}>
           <img
-            src="/images/NWVSA_Summit2025_Photo3.jpg"
+            src={summit2025SeatedPhoto}
             alt="NWVSA members seated together at the 2025 Leadership Summit"
             loading="lazy"
           />

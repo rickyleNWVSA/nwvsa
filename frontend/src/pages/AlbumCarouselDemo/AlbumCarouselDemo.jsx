@@ -1,5 +1,13 @@
 import { useMemo, useState } from "react";
-import FlipBook from "../components/FlipBook/FlipBook";
+import FlipBook from "@/components/FlipBook/FlipBook.jsx";
+import uwLogo from "@/assets/images/chapters/uw.png";
+import uoLogo from "@/assets/images/chapters/uo.png";
+import psuLogo from "@/assets/images/chapters/psu.jpg";
+import osuLogo from "@/assets/images/chapters/osu.png";
+import upLogo from "@/assets/images/chapters/up.jpg";
+import suLogo from "@/assets/images/chapters/su.jpg";
+import reedLogo from "@/assets/images/chapters/reed.png";
+import gonzagaLogo from "@/assets/images/chapters/gonzaga.jpeg";
 import "./AlbumCarouselDemo.css";
 
 /*
@@ -29,10 +37,10 @@ const boards = [
     color: "#dc143c",
     clr: "220,20,60",
     members: [
-      { name: "First Last", role: "President", photo: "/images/VSA_UW.png", blurb: "Placeholder bio — a line or two about this person." },
-      { name: "First Last", role: "Vice President", photo: "/images/VSA_UO.png", blurb: "Placeholder bio — swap in the real copy later." },
-      { name: "First Last", role: "Secretary", photo: "/images/VSA_PSU.jpg", blurb: "Placeholder bio — keep it short and sweet." },
-      { name: "First Last", role: "Treasurer", photo: "/images/VSA_OSU.png", blurb: "Placeholder bio — a fun fact could go here." },
+      { name: "First Last", role: "President", photo: uwLogo, blurb: "Placeholder bio — a line or two about this person." },
+      { name: "First Last", role: "Vice President", photo: uoLogo, blurb: "Placeholder bio — swap in the real copy later." },
+      { name: "First Last", role: "Secretary", photo: psuLogo, blurb: "Placeholder bio — keep it short and sweet." },
+      { name: "First Last", role: "Treasurer", photo: osuLogo, blurb: "Placeholder bio — a fun fact could go here." },
     ],
   },
   {
@@ -41,10 +49,10 @@ const boards = [
     color: "#2a9d8f",
     clr: "42,157,143",
     members: [
-      { name: "First Last", role: "Events Lead", photo: "/images/VSA_UP.jpg", blurb: "Placeholder bio — one to two lines." },
-      { name: "First Last", role: "Marketing Lead", photo: "/images/VSA_SU.jpg", blurb: "Placeholder bio — describe their role." },
-      { name: "First Last", role: "Media Lead", photo: "/images/VSA_Reed.png", blurb: "Placeholder bio — replace me." },
-      { name: "First Last", role: "Operations Lead", photo: "/images/VSA_Gonzaga.jpeg", blurb: "Placeholder bio — replace me." },
+      { name: "First Last", role: "Events Lead", photo: upLogo, blurb: "Placeholder bio — one to two lines." },
+      { name: "First Last", role: "Marketing Lead", photo: suLogo, blurb: "Placeholder bio — describe their role." },
+      { name: "First Last", role: "Media Lead", photo: reedLogo, blurb: "Placeholder bio — replace me." },
+      { name: "First Last", role: "Operations Lead", photo: gonzagaLogo, blurb: "Placeholder bio — replace me." },
     ],
   },
   {
@@ -53,10 +61,10 @@ const boards = [
     color: "#6a4c93",
     clr: "106,76,147",
     members: [
-      { name: "First Last", role: "Director", photo: "/images/VSA_UW.png", blurb: "Placeholder bio — replace me." },
-      { name: "First Last", role: "Director", photo: "/images/VSA_UO.png", blurb: "Placeholder bio — replace me." },
-      { name: "First Last", role: "Director", photo: "/images/VSA_PSU.jpg", blurb: "Placeholder bio — replace me." },
-      { name: "First Last", role: "Director", photo: "/images/VSA_OSU.png", blurb: "Placeholder bio — replace me." },
+      { name: "First Last", role: "Director", photo: uwLogo, blurb: "Placeholder bio — replace me." },
+      { name: "First Last", role: "Director", photo: uoLogo, blurb: "Placeholder bio — replace me." },
+      { name: "First Last", role: "Director", photo: psuLogo, blurb: "Placeholder bio — replace me." },
+      { name: "First Last", role: "Director", photo: osuLogo, blurb: "Placeholder bio — replace me." },
     ],
   },
   {
@@ -65,10 +73,10 @@ const boards = [
     color: "#e08a1e",
     clr: "224,138,30",
     members: [
-      { name: "First Last", role: "UW Rep", photo: "/images/VSA_UW.png", blurb: "Placeholder bio — replace me." },
-      { name: "First Last", role: "UO Rep", photo: "/images/VSA_UO.png", blurb: "Placeholder bio — replace me." },
-      { name: "First Last", role: "OSU Rep", photo: "/images/VSA_OSU.png", blurb: "Placeholder bio — replace me." },
-      { name: "First Last", role: "PSU Rep", photo: "/images/VSA_PSU.jpg", blurb: "Placeholder bio — replace me." },
+      { name: "First Last", role: "UW Rep", photo: uwLogo, blurb: "Placeholder bio — replace me." },
+      { name: "First Last", role: "UO Rep", photo: uoLogo, blurb: "Placeholder bio — replace me." },
+      { name: "First Last", role: "OSU Rep", photo: osuLogo, blurb: "Placeholder bio — replace me." },
+      { name: "First Last", role: "PSU Rep", photo: psuLogo, blurb: "Placeholder bio — replace me." },
     ],
   },
 ];
