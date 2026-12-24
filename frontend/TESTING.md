@@ -93,7 +93,7 @@ Changes that are only text, images or styling don't need a new test.
 | Every page in `public/sitemap.xml` | Has its own page; its links lead to pages that exist | Opens directly, with no errors or broken images |
 | Navigation | Phone menu opens and closes | Phone menu works; new pages start at the top |
 | Flip books | Page order, wrapping, closing | Opens, turns and closes |
-| Meet the Teams | Moving between boards; the phone list | |
+| Meet the Teams | Moving between boards; the phone list; footer links to a board | Footer links to a board |
 | Opportunities | Role details open and close | Closes with Escape |
 | Constitution and Policies | Headings, lists and tables; no content left out | |
 | Scroll animations | Elements are revealed; cleanup | |
@@ -103,9 +103,9 @@ New pages are covered by the first row as soon as they're in the sitemap.
 
 ### Not covered yet
 
-- **Links to a section of a page**, such as `/teams#cabinet`. Tests check that
-  the page exists, not the section. The three team links in the footer are
-  broken this way.
+- **Links to a section of a page**, such as `/about#goals`. Tests check that
+  the page exists, not the section. The footer's links to team boards are the
+  exception.
 - **How pages look.** Nothing compares screenshots.
 - **Accessibility**, such as color contrast and labels.
 - **Safari and Firefox.** Browser tests use Chromium only.
