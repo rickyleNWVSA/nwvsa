@@ -4,6 +4,36 @@ import "./MeetTheTeams.css";
 import Navbar from "@/components/Navbar/Navbar.jsx";
 import Footer from "@/components/Footer/Footer.jsx";
 import useMediaQuery from "@/hooks/useMediaQuery.js";
+import nwvsaLogo from "@/assets/images/nwvsa-logo.webp";
+import uwLogo from "@/assets/images/chapters/uw.png";
+import uwBothellLogo from "@/assets/images/chapters/uw-bothell.jpg";
+import uwTacomaLogo from "@/assets/images/chapters/uw-tacoma.jpg";
+import uoLogo from "@/assets/images/chapters/uo.png";
+import upLogo from "@/assets/images/chapters/up.jpg";
+import psuLogo from "@/assets/images/chapters/psu.jpg";
+import osuLogo from "@/assets/images/chapters/osu.png";
+import gonzagaLogo from "@/assets/images/chapters/gonzaga.jpeg";
+import reedLogo from "@/assets/images/chapters/reed.png";
+import suLogo from "@/assets/images/chapters/su.jpg";
+import puLogo from "@/assets/images/chapters/pu.png";
+import wsuLogo from "@/assets/images/chapters/wsu.jpg";
+import westernLogo from "@/assets/images/chapters/western.png";
+import anHoPhoto from "@/assets/images/headshots/eboard/an-ho-cropped.jpg";
+import vinhNguyenphamPhoto from "@/assets/images/headshots/eboard/vinh-nguyenpham.jpg";
+import amieLePhoto from "@/assets/images/headshots/eboard/amie-le.jpg";
+import connieNguyenPhoto from "@/assets/images/headshots/eboard/connie-nguyen.jpeg";
+import trucTranPhoto from "@/assets/images/headshots/eboard/truc-tran.jpeg";
+import cadenChiongPhoto from "@/assets/images/headshots/cabinet/caden-chiong.jpeg";
+import stevenLuongPhoto from "@/assets/images/headshots/cabinet/steven-luong.jpg";
+import rickyLePhoto from "@/assets/images/headshots/cabinet/ricky-le.jpg";
+import matthewBacarroPhoto from "@/assets/images/headshots/cabinet/matthew-bacarro.jpg";
+import teresaDoPhoto from "@/assets/images/headshots/bod/teresa-do.webp";
+import kimTranPhoto from "@/assets/images/headshots/bod/kim-tran.webp";
+import kevinLePhoto from "@/assets/images/headshots/bod/kevin-le.webp";
+import annaKienPhoto from "@/assets/images/headshots/bod/anna-kien.webp";
+import nghiaNguyenPhoto from "@/assets/images/headshots/bod/nghia-nguyen.webp";
+import kristiDangPhoto from "@/assets/images/headshots/bod/kristi-dang.webp";
+import williamHoPhoto from "@/assets/images/headshots/bod/william-ho.webp";
 
 /*
  * MeetTheTeams — a coverflow carousel of album books.
@@ -18,7 +48,8 @@ import useMediaQuery from "@/hooks/useMediaQuery.js";
  * (Executive Board 2025–2027, Cabinet Board 2025–2026, Board of Directors
  * 2025–2030, and the Intercollegiate Council). We don't have individual
  * headshots, so `photo` uses each member's school logo (or the NWVSA logo) as a
- * placeholder — swap in real headshots dropped in /public/images when available.
+ * placeholder — swap in real headshots by adding them to
+ * src/assets/images/headshots and importing them above.
  */
 
 // Book size (px). The book opens to twice this width.
@@ -27,37 +58,38 @@ const BOOK_H = 600;
 // One officer per page, so each headshot can be shown large.
 const PAGE_SIZE = 1;
 
-// NWVSA mark — shown on every cover and used as a placeholder headshot.
-const LOGO = "/images/nwvsa-logo-160x157-with-white-outline-150x150.webp";
-
-// School → logo image (used as a placeholder headshot).
+// School → logo image (used as a placeholder headshot). nwvsaLogo stands in for
+// a missing one, and is also shown on every album cover.
 const SCHOOL_IMG = {
-  "University of Washington, Seattle": "/images/VSA_UW.png",
-  "University of Washington, Bothell": "/images/VSA_UWBothell.jpg",
-  "University of Washington, Tacoma": "/images/VSA_UWTacoma.jpg",
-  "University of Oregon": "/images/VSA_UO.png",
-  "University of Portland": "/images/VSA_UP.jpg",
-  "Portland State University": "/images/VSA_PSU.jpg",
-  "Oregon State University": "/images/VSA_OSU.png",
-  "Gonzaga University": "/images/VSA_Gonzaga.jpeg",
-  "Reed College": "/images/VSA_Reed.png",
-  "Seattle University": "/images/VSA_SU.jpg",
-  "Pacific University": "/images/VSA_PU.png",
-  "Washington State University, Pullman": "/images/VSA_WSU.jpg",
-  "Western Washington University": "/images/VSA_Western.png",
-  "University of Puget Sound": LOGO, // no school logo on file
+  "University of Washington, Seattle": uwLogo,
+  "University of Washington, Bothell": uwBothellLogo,
+  "University of Washington, Tacoma": uwTacomaLogo,
+  "University of Oregon": uoLogo,
+  "University of Portland": upLogo,
+  "Portland State University": psuLogo,
+  "Oregon State University": osuLogo,
+  "Gonzaga University": gonzagaLogo,
+  "Reed College": reedLogo,
+  "Seattle University": suLogo,
+  "Pacific University": puLogo,
+  "Washington State University, Pullman": wsuLogo,
+  "Western Washington University": westernLogo,
+  "University of Puget Sound": nwvsaLogo, // no school logo on file
 };
+
+// Logos are shown whole; real headshots are cropped to fill their frame.
+const LOGOS = new Set([nwvsaLogo, ...Object.values(SCHOOL_IMG)]);
 
 // Helper: build a Board of Directors member with their real headshot; the
 // director's school is shown as the detail line. `position` optionally
 // overrides the photo's crop focus (CSS object-position) for headshots that
 // get cropped too tight by the default center crop.
-const bod = (name, pronouns, school, file, position) => ({
+const bod = (name, pronouns, school, photo, position) => ({
   name,
   role: "Director",
   pronouns,
   detail: school,
-  photo: `/images/Headshots/BOD/${file}`,
+  photo,
   photoPosition: position,
 });
 
@@ -72,32 +104,32 @@ const boards = [
         name: "An Ho",
         role: "President",
         pronouns: "He/Him/His",
-        photo: "/images/Headshots/Eboard/An%20Ho%20Headshot%20(Cropped).jpg",
+        photo: anHoPhoto,
       },
       {
         name: "Vinh Nguyenpham",
         role: "Internal Vice President",
         pronouns: "He/Him/His",
-        photo: "/images/Headshots/Eboard/Vinh%20Nguyenpham%20Headshot.JPG",
+        photo: vinhNguyenphamPhoto,
       },
       {
         name: "Amie Le",
         role: "External Vice President",
         pronouns: "She/Her/Hers",
-        photo: "/images/Headshots/Eboard/Amie%20Le%20Headshot.jpg",
+        photo: amieLePhoto,
       },
       {
         name: "Connie Nguyen",
         role: "Secretary",
         pronouns: "She/Her/Hers",
-        photo: "/images/Headshots/Eboard/Connie%20Nguyen%20Headshot.JPEG",
+        photo: connieNguyenPhoto,
         photoPosition: "center 0%",
       },
       {
         name: "Truc Tran",
         role: "Treasurer",
         pronouns: "He/Him/His",
-        photo: "/images/Headshots/Eboard/Truc%20Tran%20Headshot.JPEG",
+        photo: trucTranPhoto,
       },
     ],
   },
@@ -110,25 +142,25 @@ const boards = [
         name: "Caden Chiong",
         role: "Council of Regional Representatives",
         pronouns: "He/Him/His",
-        photo: "/images/Headshots/Cabinet/Caden%20Chiong%20Headshot.jpeg",
+        photo: cadenChiongPhoto,
       },
       {
         name: "Steven Luong",
         role: "Alumni Relations Coordinator",
         pronouns: "He/They",
-        photo: "/images/Headshots/Cabinet/Steven_Headshot.jpg",
+        photo: stevenLuongPhoto,
       },
       {
         name: "Ricky Le",
         role: "IT & Website Development",
         pronouns: "He/Him/His",
-        photo: "/images/Headshots/Cabinet/Ricky%20Le%20Headshot.jpg",
+        photo: rickyLePhoto,
       },
       {
         name: "Matthew Bacarro",
         role: "IT & Website Development",
         pronouns: "He/Him/His",
-        photo: "/images/Headshots/Cabinet/Matthew_Bacarro_Headshot.jpg",
+        photo: matthewBacarroPhoto,
       },
     ],
   },
@@ -142,44 +174,44 @@ const boards = [
         "Teresa Do",
         "She/Her/Hers",
         "University of Portland",
-        "Teresa-Do-Love-600x400.webp",
+        teresaDoPhoto,
       ),
       bod(
         "Kim Tran",
         "She/Her/Hers",
         "University of Washington, Seattle",
-        "Kim-Tran-Happiness-400x400.webp",
+        kimTranPhoto,
       ),
       bod(
         "Kevin Le",
         "He/Him/His",
         "University of Washington, Seattle",
-        "Kevin-Le-Loyalty-400x600.webp",
+        kevinLePhoto,
       ),
       bod(
         "Anna Kien",
         "She/Her/Hers",
         "University of Oregon",
-        "Anna-Kien-Serenity-400x400.webp",
+        annaKienPhoto,
       ),
       bod(
         "Nghia Nguyen",
         "He/Him/His",
         "University of Washington, Seattle",
-        "Nghia-Nguyen-Hope-400x600.webp",
+        nghiaNguyenPhoto,
         "center 20%",
       ),
       bod(
         "Kristi Dang",
         "She/Her/Hers",
         "Western Washington University",
-        "Kristi-Dang-Luck-400x400.webp",
+        kristiDangPhoto,
       ),
       bod(
         "William Ho",
         "He/Him/His",
         "University of Washington, Bothell",
-        "William-Ho-Secret-400x466.webp",
+        williamHoPhoto,
       ),
     ],
   },
@@ -308,11 +340,11 @@ const ICC_SCHOOLS = [
       { name: "Lunar Vo", role: "Internal Vice President" },
     ],
   },
-].map((s) => ({ ...s, img: SCHOOL_IMG[s.school] || LOGO }));
+].map((s) => ({ ...s, img: SCHOOL_IMG[s.school] || nwvsaLogo }));
 
 function TeamCard({ name, role, photo, pronouns, detail, photoPosition }) {
   // School / org logos are "contained" (never cropped); real headshots fill.
-  const isLogo = /VSA_|nwvsa-logo/.test(photo);
+  const isLogo = LOGOS.has(photo);
   return (
     <div className="team-card">
       <div className={`team-photo${isLogo ? " team-photo--logo" : ""}`}>
@@ -376,7 +408,7 @@ function TeamsMobileBoards({ boards }) {
       </div>
       <div className="tm-list">
         {board.members.map((m) => {
-          const isLogo = /VSA_|nwvsa-logo/.test(m.photo);
+          const isLogo = LOGOS.has(m.photo);
           return (
             <div className="tm-member" key={m.name}>
               <div className={`tm-photo${isLogo ? " tm-photo--logo" : ""}`}>
@@ -520,7 +552,7 @@ export default function MeetTheTeams() {
                           subtitle="NWVSA"
                           color={b.color}
                           accentColor={b.accentColor}
-                          logo={LOGO}
+                          logo={nwvsaLogo}
                           width={BOOK_W}
                           height={BOOK_H}
                           pages={toPages(b.members)}

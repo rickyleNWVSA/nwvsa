@@ -2,10 +2,10 @@
    (README: styles/ holds global design tokens and theming.) */
 
 /* Manrope — variable font (weights 200–800 in one file).
-   Files live in /public/fonts, which is served from the site root. */
+   The file lives in src/assets/fonts. */
 @font-face {
   font-family: "Manrope";
-  src: url("/fonts/Manrope-VariableFont_wght.ttf") format("truetype-variations");
+  src: url("@/assets/fonts/Manrope-VariableFont_wght.ttf") format("truetype-variations");
   font-weight: 200 800;
   font-style: normal;
   font-display: swap;

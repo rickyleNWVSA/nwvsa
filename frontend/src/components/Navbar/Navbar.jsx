@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import nwvsaLogo from "@/assets/images/nwvsa-logo.webp";
 import "./Navbar.css";
 
 /*
@@ -39,7 +40,7 @@ function Navbar() {
     <nav>
       <Link to="/" className="nav-logo">
         <img
-          src="/images/nwvsa-logo-160x157-with-white-outline-150x150.webp"
+          src={nwvsaLogo}
           alt="NWVSA Logo"
           className="nav-logo-img"
         />

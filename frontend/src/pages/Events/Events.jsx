@@ -1,6 +1,15 @@
 import Navbar from "@/components/Navbar/Navbar.jsx";
 import Footer from "@/components/Footer/Footer.jsx";
 import useScrollReveal from "@/hooks/useScrollReveal.js";
+import summit2025GroupPhoto from "@/assets/images/photos/summit-2025-group.jpg";
+import camp2024GroupPhoto from "@/assets/images/photos/camp-2024-group.jpg";
+import summit2023GroupPhoto from "@/assets/images/photos/summit-2023-group.jpg";
+import camp2022GroupPhoto from "@/assets/images/photos/camp-2022-group.jpg";
+import camp2024OutdoorsPhoto from "@/assets/images/photos/camp-2024-outdoors.webp";
+import membersLaughingPhoto from "@/assets/images/photos/members-laughing.webp";
+import campSlipNSlidePhoto from "@/assets/images/photos/camp-slip-n-slide.webp";
+import campBucketHatsPhoto from "@/assets/images/photos/camp-bucket-hats.webp";
+import campCandlelightBagsPhoto from "@/assets/images/photos/camp-candlelight-bags.webp";
 
 /*
  * Events — NWVSA's flagship events.
@@ -20,7 +29,7 @@ const PAST_EVENTS = [
     tag: "2025 Summit",
     title: "NWVSA Summit 2025: Ribbon of Flavors",
     desc: "Hosted in Portland, OR, led by Executive Directors Kathy Vuu and Angel Le.",
-    img: "/images/NWVSA_Homepage2025_Photo.jpg",
+    img: summit2025GroupPhoto,
     alt: "NWVSA members posed together as a full group at the 2025 Summit in Portland",
     location: "Portland, OR",
   },
@@ -28,7 +37,7 @@ const PAST_EVENTS = [
     tag: "2024 Camp",
     title: "NWVSA Camp 2024: Yesterday's Memories, Tomorrow's Journeys",
     desc: "Hosted in Mossyrock, WA, led by Campmasters Kevin Le and William Ho.",
-    img: "/images/NWVSA_Camp2024_PastEvent.jpg",
+    img: camp2024GroupPhoto,
     alt: "NWVSA members posed together as a full group outside the lodge at the 2024 Leadership Camp",
     location: "Mossyrock, WA",
   },
@@ -36,7 +45,7 @@ const PAST_EVENTS = [
     tag: "2023 Summit",
     title: "NWVSA Summit 2023: Rekindling Our Roots",
     desc: "Hosted in Bellevue, WA, led by Executive Directors Nghia Nguyen and Kristi Dang.",
-    img: "/images/NWVSA_Summit2023_PastEvent.jpg",
+    img: summit2023GroupPhoto,
     alt: "NWVSA members posed together as a full group at the 2023 Summit in Bellevue",
     location: "Bellevue, WA",
   },
@@ -44,7 +53,7 @@ const PAST_EVENTS = [
     tag: "2022 Camp",
     title: "NWVSA Camp 2022: Everlasting Waves of Legacy",
     desc: "Hosted in Olympia, WA, led by Executive Directors Johnny Ho and Christina Tang.",
-    img: "/images/NWVSA_Camp2022_PastEvent.jpg",
+    img: camp2022GroupPhoto,
     alt: "NWVSA members posed together as a full group outdoors at the 2022 Leadership Camp",
     location: "Olympia, WA",
   },
@@ -84,7 +93,7 @@ function Events() {
           <div className="event-card">
             <img
               className="event-photo"
-              src="/images/NWVSA_Camp2024-800x533.webp"
+              src={camp2024OutdoorsPhoto}
               alt="NWVSA Camp group photo outdoors in the Pacific Northwest"
               loading="lazy"
             />
@@ -114,7 +123,7 @@ function Events() {
           <div className="event-card">
             <img
               className="event-photo"
-              src="/images/54647925722_1152c5dbe3_o-600x400.webp"
+              src={membersLaughingPhoto}
               alt="NWVSA members laughing together"
               loading="lazy"
             />
@@ -178,19 +187,19 @@ function Events() {
           <div className="photo-gallery">
             <img
               className="photo-frame"
-              src="/images/54000784791_e68b242049_o-e1735783032518.webp"
+              src={campSlipNSlidePhoto}
               alt="Campers laughing down a slip-n-slide"
               loading="lazy"
             />
             <img
               className="photo-frame"
-              src="/images/53966894222_24884a0855_o-800x450.webp"
+              src={campBucketHatsPhoto}
               alt="Camp crew in matching bucket hats"
               loading="lazy"
             />
             <img
               className="photo-frame"
-              src="/images/52391796993_1a9d231650_o-e1735782963310.webp"
+              src={campCandlelightBagsPhoto}
               alt="Decorated paper bags at a camp candlelight night"
               loading="lazy"
             />

@@ -14,7 +14,7 @@
   padding: var(--section-y) var(--gutter);
   /* Photo-forward hero: the image shows at full strength, with a dark scrim
      (::before) below the content so the white text stays legible. */
-  background: #2a2a2e url("/images/NWVSA_Homepage2025_Photo.jpg") center / cover
+  background: #2a2a2e url("@/assets/images/photos/summit-2025-group.jpg") center / cover
     no-repeat;
   position: relative;
   overflow: hidden;

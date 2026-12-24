@@ -2,6 +2,10 @@ import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar/Navbar.jsx";
 import Footer from "@/components/Footer/Footer.jsx";
 import useScrollReveal from "@/hooks/useScrollReveal.js";
+import vnahLogo from "@/assets/images/cpp/vnah-logo.png";
+import vietnamHealthClinicLogo from "@/assets/images/cpp/vietnam-health-clinic-logo.png";
+import rockPaperScissorsLogo from "@/assets/images/cpp/rock-paper-scissors-logo.webp";
+import unavsaLogo from "@/assets/images/cpp/unavsa-logo.webp";
 import "./CPP.css";
 
 /*
@@ -42,7 +46,7 @@ const BENEFICIARIES = [
     year: "2025–2026",
     name: "Vietnam Assistance for the Handicapped (VNAH)",
     desc: "Supporting vocational rehabilitation and training for children with disabilities through a café/canteen model in Ho Chi Minh City.",
-    img: "/images/Sponsorships/VNANH-Logo.png",
+    img: vnahLogo,
     alt: "VNAH logo",
     logo: true,
     link: "https://www.vnah-hev.org/",
@@ -52,7 +56,7 @@ const BENEFICIARIES = [
     year: "2024–2025",
     name: "Vietnam Health Clinic",
     desc: "Expanding mobile health services for communities across rural Central Vietnam.",
-    img: "/images/Sponsorships/VietnamHealthClinic.png",
+    img: vietnamHealthClinicLogo,
     alt: "Vietnam Health Clinic logo",
     logo: true,
     link: "https://vnhealthclinic.org",
@@ -62,7 +66,7 @@ const BENEFICIARIES = [
     year: "2023–2024",
     name: "Rock-Paper-Scissors Children's Fund",
     desc: "Providing arts education for underprivileged children in Vietnam.",
-    img: "/images/00RPSLogo1_Small-1024x571-1-400x223.webp",
+    img: rockPaperScissorsLogo,
     alt: "Rock-Paper-Scissors Children's Fund logo",
     logo: true,
     link: "https://rockpaperscissorschildrensfund.org",
@@ -122,7 +126,7 @@ function CPP() {
                   In partnership with
                 </span>
                 <img
-                  src="/images/unnamed-400x400.webp"
+                  src={unavsaLogo}
                   alt="UNAVSA logo"
                   style={{ height: "38px", width: "auto" }}
                   loading="lazy"

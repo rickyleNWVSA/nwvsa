@@ -3,6 +3,8 @@ import Footer from "@/components/Footer/Footer.jsx";
 import useScrollReveal from "@/hooks/useScrollReveal.js";
 import { renderDocBlock } from "@/components/LegalDocument/LegalDocument.jsx";
 import CONSTITUTION_BLOCKS from "./constitutionContent.js";
+import summit2025OnStagePhoto from "@/assets/images/photos/summit-2025-on-stage.jpg";
+import summit2025CelebratingPhoto from "@/assets/images/photos/summit-2025-celebrating.jpg";
 
 /*
  * Constitution — NWVSA's governing document, in full.
@@ -51,7 +53,7 @@ function Constitution() {
       <article className="doc-body">
         <figure className="doc-figure reveal" style={{ marginTop: 0 }}>
           <img
-            src="/images/NWVSA_Summit2025_Photo1.jpg"
+            src={summit2025OnStagePhoto}
             alt="NWVSA members on stage together at the 2025 Leadership Summit"
             loading="lazy"
           />
@@ -64,7 +66,7 @@ function Constitution() {
             nodes.push(
               <figure className="doc-figure reveal" key={`${i}-photo`}>
                 <img
-                  src="/images/NWVSA_Summit2025_Photo2.jpg"
+                  src={summit2025CelebratingPhoto}
                   alt="NWVSA members celebrating together at the 2025 Leadership Summit"
                   loading="lazy"
                 />

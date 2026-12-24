@@ -1,6 +1,9 @@
 import Navbar from "@/components/Navbar/Navbar.jsx";
 import Footer from "@/components/Footer/Footer.jsx";
 import useScrollReveal from "@/hooks/useScrollReveal.js";
+import aoDaiOnStagePhoto from "@/assets/images/photos/ao-dai-on-stage.webp";
+import membersPeaceSignsPhoto from "@/assets/images/photos/members-peace-signs.webp";
+import summit2025GroupPhoto from "@/assets/images/photos/summit-2025-group.jpg";
 import "./About.css";
 
 /*
@@ -77,7 +80,7 @@ function About() {
             <div className="about-visual">
               <img
                 className="photo-frame"
-                src="/images/NWVSA_MissionValues_Photo.webp"
+                src={aoDaiOnStagePhoto}
                 alt="NWVSA members celebrating on stage in áo dài"
                 loading="lazy"
               />
@@ -175,7 +178,7 @@ function About() {
           <figure>
             <img
               className="photo-frame"
-              src="/images/NWVSA_Vision_Photo.webp"
+              src={membersPeaceSignsPhoto}
               alt="NWVSA members smiling together with peace signs"
               loading="lazy"
             />
@@ -212,7 +215,7 @@ function About() {
         >
           <img
             className="photo-frame"
-            src="/images/NWVSA_Homepage2025_Photo.jpg"
+            src={summit2025GroupPhoto}
             alt="The full NWVSA community posing together"
             loading="lazy"
           />
