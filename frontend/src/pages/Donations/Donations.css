@@ -61,17 +61,6 @@
 
 /* ── SPONSORS ── */
 
-/* NCL Gasdrifo is a licensed display font (not on Google Fonts) — drop the
-   licensed file at public/fonts/NCL-Gasdrifo.otf to activate it. Until then
-   this falls back to the site's display serif. */
-@font-face {
-  font-family: "NCL Gasdrifo";
-  src: url("/fonts/NCL-Gasdrifo.otf") format("opentype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 .sponsors-section {
   background: var(--white);
 }
@@ -125,7 +114,7 @@
 }
 
 .sponsor-name {
-  font-family: "NCL Gasdrifo", var(--font-display);
+  font-family: var(--font-display);
   font-size: 26px;
   font-weight: 400;
   color: var(--dark);
