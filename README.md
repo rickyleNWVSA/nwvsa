@@ -5,8 +5,10 @@ This is NWVSA's first custom-built webpage, developed from scratch rather than u
 
 ## Structure
 
-- `frontend/` — the Vite + React site
-- `backend/` — reserved for a future backend service (currently empty)
+- `frontend/` — the Vite + React site. See [its README](frontend/README.md) for
+  how the code is organized and where new files go.
+
+There's no backend yet.
 
 ### Running the frontend
 
