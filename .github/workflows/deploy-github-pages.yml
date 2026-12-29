@@ -5,6 +5,19 @@ name: Deploy dev preview to GitHub Pages
 # subpath. This is a dev/preview mirror only — production lives on
 # northwestvsa.com (IntraServer), deployed separately by uploading
 # frontend/dist/ there by hand. See README.md for both.
+#
+# IMPORTANT — this only works at the bare URL above because the external
+# repo is named *exactly* "rickyleNWVSA.github.io". GitHub only serves a
+# repo at the root of https://<owner>.github.io/ when the repo name is an
+# exact match for "<owner>.github.io"; any other name (e.g. the repo got
+# renamed to something like "NWVSA.github.io") falls back to a project-pages
+# subpath (https://rickyleNWVSA.github.io/<repo-name>/), which breaks every
+# root-relative asset path this app uses — this has happened before. If the
+# live preview ever goes blank/404s again, check this first: has the repo at
+# `external_repository` below been renamed away from an exact
+# "<owner>.github.io" match? If so, rename it back (or update this value AND
+# switch to a custom-domain setup instead — ask before doing the latter,
+# since it needs a DNS record this repo can't add on its own).
 
 on:
   push:
