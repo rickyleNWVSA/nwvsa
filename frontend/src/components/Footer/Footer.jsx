@@ -10,8 +10,10 @@ import "./Footer.css";
  *
  * Link types, matching the convention in Navbar.jsx:
  *   - <Link> for plain page routes (client-side, no reload).
- *   - <a href="/path#id"> for links into a specific section of a page, so the
- *     browser does a real navigation and natively scrolls to the anchor.
+ *   - <Link> for a team board too ("/teams#cabinet"). MeetTheTeams.jsx reads
+ *     the part after the # and shows that board.
+ *   - <a href="/path#id"> for links into a specific section of any other page,
+ *     so the browser does a real navigation and natively scrolls to the anchor.
  */
 function Footer() {
   return (
@@ -59,13 +61,13 @@ function Footer() {
           <h4>Meet the Team</h4>
           <ul>
             <li>
-              <a href="/teams#executive">Executive Board</a>
+              <Link to="/teams#executive">Executive Board</Link>
             </li>
             <li>
-              <a href="/teams#cabinet">Cabinet Board</a>
+              <Link to="/teams#cabinet">Cabinet Board</Link>
             </li>
             <li>
-              <a href="/teams#directors">Board of Directors</a>
+              <Link to="/teams#directors">Board of Directors</Link>
             </li>
             <li>
               <Link to="/teams">ICC</Link>

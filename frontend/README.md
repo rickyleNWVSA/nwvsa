@@ -7,9 +7,12 @@ deployment, see the [main README](../README.md).
 
 ```
 frontend/
+├── TESTING.md            How we test the site
 ├── index.html            Page shell: title, social media preview, favicon
 ├── vite.config.js        Vite settings, including the @ alias
+├── playwright.config.js  Settings for the browser tests
 ├── jsconfig.json         Tells editors about the @ alias
+├── e2e/                  Browser tests
 ├── public/               Files copied to the site as they are
 └── src/
     ├── main.jsx          Starts the app
@@ -19,6 +22,7 @@ frontend/
     ├── components/       Pieces shared between pages
     ├── hooks/            Shared React hooks
     ├── styles/           Site-wide CSS and design tokens
+    ├── test/             Setup and helpers for the unit tests
     └── assets/
         ├── fonts/
         └── images/
@@ -38,7 +42,8 @@ pages/Constitution/
 
 components/Navbar/
 ├── Navbar.jsx
-└── Navbar.css
+├── Navbar.css
+└── Navbar.test.jsx
 ```
 
 If a second page needs something, move it to `components/`, `hooks/` or
@@ -88,6 +93,7 @@ so a wrong path there fails silently.
 | Page and component files and folders | PascalCase | `FlipBook/FlipBook.jsx` |
 | Hooks | camelCase, starting with `use` | `useMediaQuery.js` |
 | Other JavaScript files | camelCase | `policiesContent.js` |
+| Unit tests | the file they test, plus `.test` | `Navbar.test.jsx` |
 | Images and their folders | lowercase with hyphens | `camp-2024-group.jpg` |
 
 Match capital letters exactly. A wrong capital works on most Macs and Windows
@@ -97,11 +103,20 @@ computers but fails on the Linux server that builds the preview site.
 
 1. Create `src/pages/YourPage/YourPage.jsx`, with `YourPage.css` if needed.
 2. Add its route in `src/router/AppRoutes.jsx`.
-3. Add its address to `public/sitemap.xml`.
+3. Add its address to `public/sitemap.xml`. The tests read this file, so they
+   check the new page from then on.
+
+## Testing
+
+We write tests before the code. [TESTING.md](TESTING.md) explains how, which
+kind of test to write, and what's covered so far.
 
 ## Before you push
 
 ```
 npm run lint
-npm run build
+npm test
+npm run test:e2e
 ```
+
+GitHub runs the same checks on every pull request.

@@ -12,8 +12,9 @@ There's no backend yet.
 
 ### Running the frontend
 
-Requires Node 20.19+ / 22.13+ / 24+ (Vite 8's minimum). `frontend/.nvmrc`
-pins Node 22 — run `nvm use` in `frontend/` if you have nvm installed.
+Requires Node 22.22.2+ / 24.15+ / 26+ (the test tools' minimum).
+`frontend/.nvmrc` pins Node 22 — run `nvm use` in `frontend/` if you have nvm
+installed.
 
 ```
 cd frontend
@@ -22,18 +23,35 @@ npm install
 npm run dev
 ```
 
+### Tests and automatic checks
+
+`npm test` runs the unit tests and `npm run test:e2e` runs the browser tests.
+See [TESTING.md](frontend/TESTING.md) for how to write them.
+
+GitHub Actions runs these for you:
+
+| When | What runs |
+|---|---|
+| A pull request is opened or updated | Lint, unit tests, build and browser tests (`ci.yml`) |
+| `develop` is pushed | The same checks |
+| `main` is pushed | The same checks. If they pass, the preview site is updated and the build is saved for the live site (`deploy-github-pages.yml`) |
+
 ### Deploying to northwestvsa.com (IntraServer)
 
-```
-cd frontend
-npm install
-npm run build
-```
+The live site is updated by hand, using the build that passed the checks:
 
-This produces a static site in `frontend/dist/`. Upload the **contents** of
-`dist/` (not the folder itself) to IntraServer's `public_html/`.
+1. On GitHub, open **Actions → Deploy dev preview to GitHub Pages** and choose
+   the latest successful run on `main`.
+2. Under **Artifacts**, download `site`. It's kept for 30 days; after that, use
+   **Run workflow** to make a new one.
+3. Unzip it and upload the **contents** to IntraServer's `public_html/`,
+   including `.htaccess`. Files starting with a dot are hidden by default; on a
+   Mac, press Cmd+Shift+. to show them.
 
-`dist/` already includes:
+To build it yourself instead, run `npm ci` and `npm run build` in `frontend/`,
+then upload the contents of `frontend/dist/`.
+
+The build includes:
 - `.htaccess` — forces HTTPS, redirects `www.northwestvsa.com` to the bare
   domain, and serves `index.html` for client-side routes (`/about`, `/teams`,
   etc.) so deep links and page refreshes don't 404.
@@ -45,10 +63,15 @@ build.
 
 ### Dev preview on GitHub Pages
 
-Every push to `main` automatically builds and deploys to
-**https://NWVSA.github.io/** via
+Every push to `main` that passes the checks deploys to
+**https://rickyleNWVSA.github.io/** via
 `.github/workflows/deploy-github-pages.yml`. This is a preview mirror only —
 production is `northwestvsa.com`, deployed separately as described above.
+
+> **Not working at the moment (December 2026):** the preview repo is named
+> `NWVSA.github.io`, so GitHub serves it under a `/NWVSA.github.io/` subpath and
+> the page loads blank. Renaming the repo to `rickyleNWVSA.github.io` fixes it.
+> Remove this note once that's done.
 
 This works with zero path/config changes because the workflow publishes
 into a dedicated `rickyleNWVSA.github.io` repo, which GitHub serves at the
@@ -57,7 +80,9 @@ throughout this codebase.
 
 One-time setup (already done if this section still exists, but documented
 for reference):
-1. Create an empty public repo named exactly `NWVSA.github.io`.
+1. Create an empty public repo named exactly `rickyleNWVSA.github.io`. The part
+   before `.github.io` has to match the account that owns it, or the site won't
+   be served at the root.
 2. Create a fine-grained GitHub PAT scoped to just that repo with
    **Contents: Read and write**.
 3. Add it as a repository secret named `PAGES_DEPLOY_TOKEN` on this

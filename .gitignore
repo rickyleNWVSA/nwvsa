@@ -23,3 +23,7 @@ npm-debug.log*
 *.njsproj
 *.sln
 *.sw?
+
+# Test output
+playwright-report/
+test-results/
