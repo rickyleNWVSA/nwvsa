@@ -44,18 +44,29 @@ build.
 ### Dev preview on GitHub Pages
 
 Every push to `main` automatically builds and deploys to
-**https://NWVSA.github.io/** via
+**https://rickyleNWVSA.github.io/** via
 `.github/workflows/deploy-github-pages.yml`. This is a preview mirror only —
 production is `northwestvsa.com`, deployed separately as described above.
 
 This works with zero path/config changes because the workflow publishes
 into a dedicated `rickyleNWVSA.github.io` repo, which GitHub serves at the
-root (no `/nwvsa/` subpath) — matching the root-relative paths already used
+root (no subpath) — matching the root-relative paths already used
 throughout this codebase.
+
+**This only works because the repo is named *exactly*
+`rickyleNWVSA.github.io`.** GitHub only serves a repo at the root of
+`https://<owner>.github.io/` when the repo name is an exact match for
+`<owner>.github.io`; any other name falls back to a project-pages subpath
+(`https://rickyleNWVSA.github.io/<repo-name>/`), which breaks every
+root-relative asset path this app uses. **This has already happened once** —
+the repo got renamed and the live preview silently went blank while the
+Actions workflow kept reporting success (it was still pushing commits
+successfully; only the *site* was broken). If the preview ever goes
+blank/404s again, check this first before anything else.
 
 One-time setup (already done if this section still exists, but documented
 for reference):
-1. Create an empty public repo named exactly `NWVSA.github.io`.
+1. Create an empty public repo named *exactly* `rickyleNWVSA.github.io`.
 2. Create a fine-grained GitHub PAT scoped to just that repo with
    **Contents: Read and write**.
 3. Add it as a repository secret named `PAGES_DEPLOY_TOKEN` on this
