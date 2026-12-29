@@ -1,4 +1,5 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useLayoutEffect } from "react";
+import { useLocation } from "react-router-dom";
 import FlipBook from "@/components/FlipBook/FlipBook.jsx";
 import "./MeetTheTeams.css";
 import Navbar from "@/components/Navbar/Navbar.jsx";
@@ -386,21 +387,20 @@ function toPages(members) {
 // The 3D coverflow's center book alone (440px) is wider than a phone screen,
 // so below 640px it's replaced entirely with a pill switcher + flat list —
 // same boards, same real photos/roles, no 3D perspective math to fight.
-function TeamsMobileBoards({ boards }) {
-  const [activeId, setActiveId] = useState(boards[0].id);
-  const board = boards.find((b) => b.id === activeId) ?? boards[0];
+function TeamsMobileBoards({ boards, activeIndex, onSelect }) {
+  const board = boards[activeIndex];
 
   return (
     <div className="tm-mobile">
       <div className="tm-pills" role="group" aria-label="Board">
-        {boards.map((b) => (
+        {boards.map((b, i) => (
           <button
             key={b.id}
             type="button"
             className="tm-pill"
-            aria-pressed={b.id === activeId}
+            aria-pressed={i === activeIndex}
             style={{ "--pill-color": b.color }}
-            onClick={() => setActiveId(b.id)}
+            onClick={() => onSelect(i)}
           >
             {b.label}
           </button>
@@ -480,13 +480,28 @@ function slotStyle(off) {
 }
 
 export default function MeetTheTeams() {
-  const [activeIndex, setActiveIndex] = useState(0);
+  // An address like /teams#cabinet (the footer links to these) opens on that
+  // board. `key` changes each time a link is clicked, so the board a visitor
+  // picked counts only until they follow another link.
+  const { hash, key } = useLocation();
+  const linkedIndex = boards.findIndex((b) => `#${b.id}` === hash);
+  const [picked, setPicked] = useState(null);
+  const activeIndex =
+    picked?.key === key ? picked.index : Math.max(linkedIndex, 0);
+  const setActiveIndex = (index) => setPicked({ key, index });
+
+  // The boards are at the top of the page, so scroll up to the linked one.
+  useLayoutEffect(() => {
+    if (linkedIndex === -1) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [linkedIndex, key]);
+
   const isPhone = useMediaQuery("(max-width: 639px)");
   const n = boards.length;
   const active = boards[activeIndex];
 
   // Rotate the shelf by one, wrapping around in either direction.
-  const rotate = (dir) => setActiveIndex((i) => (i + dir + n) % n);
+  const rotate = (dir) => setActiveIndex((activeIndex + dir + n) % n);
 
   // A book that jumps across the wrap seam (e.g. left slot → right slot) should
   // snap instead of sliding all the way across, so suppress its transition on
@@ -513,7 +528,11 @@ export default function MeetTheTeams() {
         </header>
 
         {isPhone ? (
-          <TeamsMobileBoards boards={boards} />
+          <TeamsMobileBoards
+            boards={boards}
+            activeIndex={activeIndex}
+            onSelect={setActiveIndex}
+          />
         ) : (
           <>
             <div

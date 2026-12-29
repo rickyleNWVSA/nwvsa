@@ -1,8 +1,13 @@
-import { screen, within } from "@testing-library/react";
+import { cleanup, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import mockMediaQuery from "@/test/mockMediaQuery.js";
 import renderApp from "@/test/renderApp.jsx";
+
+// The footer's links to one board. Each is named after the board it's for.
+const footerBoardLinks = () => [
+  ...document.querySelectorAll('footer a[href^="/teams#"]'),
+];
 
 describe("on a computer", () => {
   const caption = () => document.querySelector(".tc-caption").textContent;
@@ -56,6 +61,61 @@ describe("on a computer", () => {
     await user.click(previous);
 
     expect(cover()).not.toBeChecked();
+  });
+});
+
+describe("footer links to a board", () => {
+  const shownBoard = {
+    computer: () => document.querySelector(".tc-caption").textContent,
+    phone: () => screen.getByRole("button", { pressed: true }).textContent,
+  };
+
+  describe.each([
+    ["computer", false],
+    ["phone", true],
+  ])("on a %s", (device, isPhone) => {
+    it("show that board when clicked on the Teams page", async () => {
+      const user = userEvent.setup();
+      mockMediaQuery(isPhone);
+      renderApp("/teams");
+      expect(footerBoardLinks()).not.toHaveLength(0);
+
+      // Last to first, because the first board is already showing.
+      for (const link of footerBoardLinks().reverse()) {
+        await user.click(link);
+        expect(shownBoard[device]()).toBe(link.textContent);
+      }
+    });
+
+    it("show that board when opened directly", () => {
+      mockMediaQuery(isPhone);
+      renderApp("/");
+      const links = footerBoardLinks().map((link) => ({
+        href: link.getAttribute("href"),
+        board: link.textContent,
+      }));
+      cleanup();
+
+      for (const { href, board } of links) {
+        renderApp(href);
+        expect(shownBoard[device]()).toBe(board);
+        cleanup();
+      }
+    });
+  });
+
+  it("work again after moving to another board", async () => {
+    const user = userEvent.setup();
+    mockMediaQuery(false);
+    renderApp("/teams");
+    const link = footerBoardLinks().at(-1);
+
+    await user.click(link);
+    await user.click(screen.getByRole("button", { name: "Next board" }));
+    expect(shownBoard.computer()).not.toBe(link.textContent);
+    await user.click(link);
+
+    expect(shownBoard.computer()).toBe(link.textContent);
   });
 });
 

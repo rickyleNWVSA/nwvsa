@@ -47,6 +47,27 @@ test('a new page starts at the top', async ({ page }) => {
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
 })
 
+for (const start of ['/events', '/teams']) {
+  test(`footer links on ${start} open the right team board`, async ({
+    page,
+  }) => {
+    await page.goto(start)
+    const links = page.locator('footer a[href^="/teams#"]')
+    const names = await links.allInnerTexts()
+    expect(names).not.toHaveLength(0)
+
+    // Last to first, because the first board shows by default.
+    for (const name of names.reverse()) {
+      await page.goto(start)
+      await links.getByText(name).click()
+
+      const book = page.locator('.tc-slot.is-center .front-cover')
+      await expect(book.locator('.cover-title')).toHaveText(name)
+      await expect(book).toBeInViewport()
+    }
+  })
+}
+
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 } })
 
